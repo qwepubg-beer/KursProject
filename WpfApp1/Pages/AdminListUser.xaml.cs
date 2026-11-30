@@ -8,6 +8,7 @@ using System.Windows;
 using System.Windows.Controls;
 using WpfApp1.Functions;
 using WpfApp1.res;
+using static WpfApp1.Services.MessedgeHelper;
 
 namespace WpfApp1.Pages
 {
@@ -87,13 +88,13 @@ namespace WpfApp1.Pages
                     }
                     Core.kursEntities.SaveChanges();
                     LoadData();
-                    MessageBox.Show("Сохранено успешно!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+                    ShowInfo("Сохранено успешно!");
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"Ошибка при сохранении: {ex.Message}", "Ошибка",
-                        MessageBoxButton.OK, MessageBoxImage.Error);
+                    ShowError(ex.Message);
                 }
+
             }
         }
         private int ReturnRoleID(int comboIndex)

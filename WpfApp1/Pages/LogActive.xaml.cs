@@ -14,7 +14,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using WpfApp1.res;
-
+using static WpfApp1.Services.MessedgeHelper;
 namespace WpfApp1.Pages
 {
     /// <summary>
@@ -69,12 +69,12 @@ namespace WpfApp1.Pages
                 };
                 Core.kursEntities.UsersActivity.Add(newUsActv);
                 Core.kursEntities.SaveChanges();
-                MessageBox.Show("Данные сохранены!");
+                ShowInfo("Данные сохранены!");
                 ClearActivity();
             }
             else
             {
-                MessageBox.Show("Неверный формат колличества минут!");
+                ShowError("Неверный формат колличества минут!");
             }
         }
         private void ClearActivity()

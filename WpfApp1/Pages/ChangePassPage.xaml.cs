@@ -15,6 +15,8 @@ using System.Windows.Shapes;
 using WpfApp1.Functions;
 using WpfApp1.res;
 using static WpfApp1.Function;
+using static WpfApp1.Services.MessedgeHelper;
+
 namespace WpfApp1.Pages
 {
     /// <summary>
@@ -42,7 +44,7 @@ namespace WpfApp1.Pages
         {
             if (string.IsNullOrEmpty(TextBoxEmail.Text) || string.IsNullOrEmpty(PasswordBox1.Password) || string.IsNullOrEmpty(PasswordBox2.Password))
             {
-                MessageBox.Show("Заполните все поля!");
+                ShowWarning("Заполните все поля!");
                 return;
             }
             else
@@ -50,14 +52,14 @@ namespace WpfApp1.Pages
                 if(PasswordBox1.Password == PasswordBox2.Password)
                 {
                     PasswordBox2.Password = "";
-                    MessageBox.Show("Пароли не могут совпадать!");
+                    ShowWarning("Пароли не могут совпадать!");
                 }
                 else
                 {
                 var user = Core.kursEntities.Users.Find(Core.user.UserId);
                 user.Password = GetHash(PasswordBox2.Password);
                 Core.kursEntities.SaveChanges();
-                MessageBox.Show("Пароль был изменён!");
+                ShowInfo("Пароль был изменён!");
 
                 }
             }

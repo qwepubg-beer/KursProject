@@ -14,6 +14,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using WpfApp1.res;
 using static WpfApp1.Function;
+using static WpfApp1.Services.MessedgeHelper;
 namespace WpfApp1.Pages
 {
     /// <summary>
@@ -66,28 +67,27 @@ namespace WpfApp1.Pages
                                 Core.kursEntities.SaveChanges();
                                 return true;
                             }
-
                             else
                             {
-                            MessageBox.Show("Пользователь уже зарегистрирован!");
+                            ShowError("Пользователь уже зарегистрирован!");
                             return false;
                         }
                         }
                         else
                         {
-                            MessageBox.Show("Email не существует!");
+                            ShowError("Email не существует!");
                             return false;
                         }
                     }
                     else
                     {
-                        MessageBox.Show("Пароль должен длиенее 6 символов!");
+                        ShowError("Пароль должен длиенее 6 символов!");
                         return false;
                     }
                 }
                 else
                 {
-                    MessageBox.Show("Пароли не совпадают");
+                    ShowError("Пароли не совпадают");
                     return false;
                 }
                 
@@ -107,12 +107,12 @@ namespace WpfApp1.Pages
                 }
                 if (!en)
                 {
-                    MessageBox.Show("Используйте только английскую расскладку!");
+                    ShowError("Используйте только английскую расскладку!");
                     return false;
                 }
                 else if (!number)
-                { 
-                    MessageBox.Show("Добавьте хотябы одну цифру!");
+                {
+                    ShowError("Добавьте хотябы одну цифру!");
                     return false;
                 }
                 else
@@ -131,7 +131,7 @@ namespace WpfApp1.Pages
             {
                 if (Registration(TextBoxEmail.Text, PasswordBox.Password, PasswordBox2.Password, comboBxRole.SelectedIndex==0?1:2))
                 {
-                    MessageBox.Show("Вы зарегистрированы!");
+                    ShowError("Вы зарегистрированы!");
                     mainWindow.MainFrame.NavigationService.Navigate(new AuthPage());
                 }
             }

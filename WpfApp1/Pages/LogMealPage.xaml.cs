@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-
+using static WpfApp1.Services.MessedgeHelper;
 using WpfApp1.res;
 
 namespace WpfApp1.Pages
@@ -74,10 +74,11 @@ namespace WpfApp1.Pages
                 };
                 Core.kursEntities.Meal_Foods.Add(mealfood);
                 Core.kursEntities.SaveChanges();
+                ShowInfo("Продукт пищи");
             }
             else
             {
-                MessageBox.Show("Неверный формат колличества грамм!");
+                ShowError("Неверный формат колличества грамм!");
             }
         }
         private void RecordBtn_Click(object sender, RoutedEventArgs e)
@@ -86,13 +87,13 @@ namespace WpfApp1.Pages
             {
                 CreateMeal();
                 CreateMealFood();
-                MessageBox.Show("Данные сохранены!");
+                ShowInfo("Данные сохранены!");
                 ClearFood();
             }
             else
             {
                 CreateMealFood();
-                MessageBox.Show("Данные сохранены!");
+                ShowInfo("Данные сохранены!");
                 ClearFood();
             }
 

@@ -5,7 +5,7 @@ using System.Windows.Controls;
 using WpfApp1.Functions;
 using WpfApp1.res;
 using WpfApp1.Services;
-
+using static WpfApp1.Services.MessedgeHelper;
 namespace WpfApp1.Pages
 {
 
@@ -75,8 +75,7 @@ namespace WpfApp1.Pages
             }
             else
             {
-                MessageBox.Show("Поле ФИО не может быть пустым",
-                    "Ошибка ввода", MessageBoxButton.OK, MessageBoxImage.Warning);
+                ShowError("Поле ФИО не может быть пустым");
                 return false;
             }
             if (СomboBxGender.SelectedItem != null)
@@ -102,7 +101,7 @@ namespace WpfApp1.Pages
             {
                 if (Save())
                 {
-                    MessageBox.Show("Изменения успешно сохранены!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+                    ShowInfo("Изменения успешно сохранены!");
                 }
             }
         }
@@ -132,11 +131,11 @@ namespace WpfApp1.Pages
                 string savedTheme = SettingsRepository.GetTheme(Core.user.UserId);
                 themeService.Apply(savedTheme);
 
-                MessageBox.Show("Тема успешно применена!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+                ShowInfo("Тема успешно применена!");
             }
             else
             {
-                MessageBox.Show("Выберите тему!", "Предупреждение", MessageBoxButton.OK, MessageBoxImage.Warning);
+                ShowError("Выберите тему!");
             }
         }
     }

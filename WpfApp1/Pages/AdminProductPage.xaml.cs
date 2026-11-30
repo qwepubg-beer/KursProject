@@ -17,7 +17,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using WpfApp1.Functions;
 using WpfApp1.res;
-
+using static WpfApp1.Services.MessedgeHelper;
 namespace WpfApp1.Pages
 {
     /// <summary>
@@ -123,11 +123,11 @@ namespace WpfApp1.Pages
                     }
                     Core.kursEntities.SaveChanges();
                     LoadData();
-                    MessageBox.Show("Сохранено успешно!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+                    ShowInfo("Сохранено успешно!");
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"Ошибка: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                    ShowError(ex.Message);
                 }
             }
         }

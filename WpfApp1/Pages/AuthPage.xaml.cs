@@ -15,6 +15,7 @@ using System.Windows.Shapes;
 using WpfApp1.Functions;
 using WpfApp1.res;
 using static WpfApp1.Function;
+using static WpfApp1.Services.MessedgeHelper;
 namespace WpfApp1.Pages
 {
     /// <summary>
@@ -32,12 +33,12 @@ namespace WpfApp1.Pages
         {
             if (string.IsNullOrEmpty(TextBoxLogin.Text) || string.IsNullOrEmpty(PasswordBox.Password))
             {
-                MessageBox.Show("Введите логин или пароль");
+                ShowWarning("Введите логин или пароль");
                 return;
             }
             if (CapchaPanel.Visibility == Visibility.Visible)
             {
-                MessageBox.Show("Сначала подтвердите капчу!");
+                ShowWarning("Сначала подтвердите капчу!");
                 return;
             }
             string hashedPassword = GetHash(PasswordBox.Password);
@@ -45,7 +46,7 @@ namespace WpfApp1.Pages
 
             if (user == null)
             {
-                MessageBox.Show("Пользователь с такими данными не найден!");
+                ShowInfo("Пользователь с такими данными не найден!");
                 failedAttempts++;
 
                 if (failedAttempts >= 3)
@@ -69,13 +70,13 @@ namespace WpfApp1.Pages
         {
             if (captchaInput.Text != captcha.Text)
             {
-                MessageBox.Show("Неверно введена капча", "Ошибка");
+                ShowError("Неверно введена капча");
                 CaptchaChange();
                 captchaInput.Clear();
             }
             else
             {
-                MessageBox.Show("Капча введена успешно, можете продолжить авторизацию", "Успех");
+                ShowInfo("Капча введена успешно, можете продолжить авторизацию");
                 CaptchaSwitch(false);
                 failedAttempts = 0;
                 captchaInput.Clear();

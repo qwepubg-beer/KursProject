@@ -169,6 +169,7 @@
     <Compile Include="Roles.cs">
       <DependentUpon>base.tt</DependentUpon>
     </Compile>
+    <Compile Include="Services\MessedgeHelper.cs" />
     <Compile Include="Services\ThemeService.cs" />
     <Compile Include="SleepLogs.cs">
       <DependentUpon>base.tt</DependentUpon>
