@@ -1,0 +1,101 @@
+﻿<Page x:Class="WpfApp1.Pages.TrainingProgramViewPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:WpfApp1.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="TrainingProgramViewPage">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Выбор программы -->
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Программа:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <ComboBox x:Name="CmbPrograms" Width="420" DisplayMemberPath="Title"
+                      SelectionChanged="CmbPrograms_SelectionChanged"/>
+        </StackPanel>
+
+        <!-- Дни программы -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <ItemsControl x:Name="IcDays">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderBrush="#FFCCCCCC" BorderThickness="1"
+                                CornerRadius="6" Margin="0,0,0,10" Padding="10">
+                            <StackPanel>
+                                <!-- Заголовок дня + кнопка -->
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding DisplayTitle}"
+                                               FontSize="15" FontWeight="Bold"
+                                               VerticalAlignment="Center"/>
+                                    <Button Grid.Column="1" Content="Редактировать день"
+                                            Padding="10,3"
+                                            Tag="{Binding ProgramDayId}"
+                                            Click="EditDay_Click"/>
+                                </Grid>
+
+                                <!-- Упражнения -->
+                                <ItemsControl ItemsSource="{Binding SortedExercises}" Margin="0,8,0,0">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Margin="0,2">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="40"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="90"/>
+                                                    <ColumnDefinition Width="90"/>
+                                                    <ColumnDefinition Width="90"/>
+                                                    <ColumnDefinition Width="2*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0"
+                                                           Text="{Binding OrderIndex}"
+                                                           Foreground="Gray"/>
+                                                <TextBlock Grid.Column="1"
+                                                           Text="{Binding ExerciseName}"/>
+                                                <TextBlock Grid.Column="2"
+                                                           Text="{Binding SetsReps}"/>
+                                                <TextBlock Grid.Column="3"
+                                                           Text="{Binding WeightDisplay}"/>
+                                                <TextBlock Grid.Column="4"
+                                                           Text="{Binding RestDisplay}"/>
+                                                <TextBlock Grid.Column="5"
+                                                           Text="{Binding Notes}"
+                                                           FontStyle="Italic"
+                                                           Foreground="Gray"/>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+                                <!-- Заглушка, если упражнений нет -->
+                                <TextBlock Text="Упражнений нет" Foreground="Gray"
+                                           FontStyle="Italic" Margin="0,6,0,0">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding HasExercises}" Value="False">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</Page>

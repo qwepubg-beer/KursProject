@@ -46,6 +46,7 @@
       <EmbedInteropTypes>True</EmbedInteropTypes>
     </Reference>
     <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Data" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Runtime.Serialization" />
@@ -107,6 +108,12 @@
     </Compile>
     <Compile Include="Functions\Core.cs" />
     <Compile Include="Functions\Function.cs" />
+    <Compile Include="Pages\ProgramDayEditPage.xaml.cs">
+      <DependentUpon>ProgramDayEditPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\TrainingProgramViewPage.xaml.cs">
+      <DependentUpon>TrainingProgramViewPage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Services\ITrackChanges.cs" />
     <Compile Include="Services\SettingsRepository.cs" />
     <Compile Include="Goals.cs">
@@ -180,6 +187,7 @@
     <Compile Include="TrainingPrograms.cs">
       <DependentUpon>base.tt</DependentUpon>
     </Compile>
+    <Compile Include="Functions\TrainingPrograms1.cs" />
     <Compile Include="UserProfiles.cs">
       <DependentUpon>base.tt</DependentUpon>
     </Compile>
@@ -225,6 +233,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Pages\ProgramDayEditPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Pages\RecordsPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -245,6 +257,10 @@
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Page Include="Pages\TrainingProgramViewPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="res\Themes\Dark.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
