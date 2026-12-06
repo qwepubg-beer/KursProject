@@ -57,7 +57,6 @@ namespace WpfApp1.Pages
 
                 if (result == MessageBoxResult.Yes)
                 {
-                    // Открываем универсальное окно в режиме создания
                     OpenEditWindow(null);
                 }
                 else
@@ -86,9 +85,6 @@ namespace WpfApp1.Pages
             TxtProgramTitle.Text = string.IsNullOrWhiteSpace(_program.Title)
                 ? "Тренировочная программа"
                 : _program.Title;
-
-            // Цель берём отдельным запросом — чтобы не зависеть от
-            // состояния навигации Goals в трекинг-контексте
             var goal = Core.kursEntities.Goals
                 .FirstOrDefault(g => g.GoalId == _program.GoalId);
             var goalName = goal != null ? goal.Name : "—";   // ← при необходимости замените .Name
@@ -107,32 +103,23 @@ namespace WpfApp1.Pages
                 .Where(d => d.ProgramId == _program.ProgramId)
                 .OrderBy(d => d.DayNumber)
                 .ToList();
-
             IcDays.ItemsSource = days;
         }
-
-        // ===== Кнопка «Редактировать / Создать» =====
         private void EditProgram_Click(object sender, RoutedEventArgs e)
         {
             OpenEditWindow(_program);
         }
-
-        // ===== Универсальный вызов окна =====
         private void OpenEditWindow(TrainingPrograms program)
         {
             var win = new ProgramEditWindow(program)
             {
                 Owner = Window.GetWindow(this)
             };
-
             if (win.ShowDialog() == true)
             {
-                // Перезагружаем страницу, чтобы подтянуть новую/изменённую программу
                 LoadProgram();
             }
         }
-
-        // ===== Редактирование дня =====
         private void EditDay_Click(object sender, RoutedEventArgs e)
         {
             if (!(sender is Button btn) || !(btn.Tag is int dayId)) return;

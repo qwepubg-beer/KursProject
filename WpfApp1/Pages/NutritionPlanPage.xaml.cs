@@ -221,14 +221,17 @@ namespace WpfApp1.Pages
                     MessageBox.Show("Все поля БЖУ должны быть положительными числами.");
                     return;
                 }
-                var overlapping = Core.kursEntities.NutritionTargets
-                    .Where(t => t.UserID == Core.user.UserId
-                             && t.TargetId != (_currentTarget.TargetId)
-                             && t.ValidFrom <= (to ?? DateTime.MaxValue)
-                             && (!t.ValidTo.HasValue || from <= t.ValidTo.Value))
-                    .ToList();
+            int currentUserId = Core.user.UserId;
+            int excludeTargetId = _currentTarget != null ? _currentTarget.TargetId : 0;
+            DateTime fromDate = from;
+            var overlapping = Core.kursEntities.NutritionTargets
+                .Where(t => t.UserID == currentUserId
+                         && t.TargetId != excludeTargetId
+                         && (!to.HasValue || t.ValidFrom <= to.Value)
+                         && (!t.ValidTo.HasValue || t.ValidTo.Value >= fromDate))
+                .ToList();
 
-                if (overlapping.Count > 0)
+            if (overlapping.Count > 0)
                 {
                     var msg = "Период пересекается с существующими целями:\n" +
                               string.Join("\n", overlapping.Select(o =>

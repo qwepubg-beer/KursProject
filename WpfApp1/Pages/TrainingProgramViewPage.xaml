@@ -38,8 +38,6 @@
                         Click="EditProgram_Click"/>
             </Grid>
         </Border>
-
-        <!-- ===== Дни ===== -->
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
             <ItemsControl x:Name="IcDays">
                 <ItemsControl.ItemTemplate>
