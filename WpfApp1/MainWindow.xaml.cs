@@ -12,11 +12,12 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Windows.Threading;
 using WpfApp1.Functions;
 using WpfApp1.Pages;
 using WpfApp1.res;
-using static WpfApp1.Function;
 using WpfApp1.Services;
+using static WpfApp1.Function;
 namespace WpfApp1
 {
     /// <summary>
@@ -24,6 +25,7 @@ namespace WpfApp1
     /// </summary>
     public partial class MainWindow : Window
     {
+        private DispatcherTimer _closeTimer;
         public MainWindow()
         {
             InitializeComponent();
@@ -67,7 +69,7 @@ namespace WpfApp1
                 switch (Core.user.RoleId)
                 { 
                     case 1: User_menu.Visibility = Visibility.Visible;
-                        MainFrame.NavigationService.Navigate(new RecordsPage());
+                        MainFrame.NavigationService.Navigate(new LogMealPage());
                         break;
                     case 2: 
                         break;
@@ -97,12 +99,69 @@ namespace WpfApp1
         {
             MainFrame.NavigationService.Navigate(new Measurement());
         }
-
-        private void Records_Click(object sender, RoutedEventArgs e)
+        private void Records_MouseEnter(object sender, MouseEventArgs e)
         {
-            MainFrame.NavigationService.Navigate(new RecordsPage());
+            CancelClose();
+            RecordsPopup.IsOpen = true;
         }
 
+        private void Records_MouseLeave(object sender, MouseEventArgs e)
+        {
+            StartClose();
+        }
+        private void PopupContent_MouseEnter(object sender, MouseEventArgs e)
+        {
+            CancelClose();
+        }
+
+        private void PopupContent_MouseLeave(object sender, MouseEventArgs e)
+        {
+            StartClose();
+        }
+
+        private void StartClose()
+        {
+            CancelClose();
+            _closeTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(200) };
+            _closeTimer.Tick += (s, e) =>
+            {
+                CancelClose();
+                RecordsPopup.IsOpen = false;
+            };
+            _closeTimer.Start();
+        }
+
+        private void CancelClose()
+        {
+            if (_closeTimer != null)
+            {
+                _closeTimer.Stop();
+                _closeTimer = null;
+            }
+        }
+        private void Meal_Click(object sender, RoutedEventArgs e)
+        {
+            RecordsPopup.IsOpen = false;
+            MainFrame.NavigationService.Navigate(new LogMealPage());
+        }
+
+        private void Activity_Click(object sender, RoutedEventArgs e)
+        {
+            RecordsPopup.IsOpen = false;
+            MainFrame.NavigationService.Navigate(new LogActive());
+        }
+
+        private void Meas_Click(object sender, RoutedEventArgs e)
+        {
+            RecordsPopup.IsOpen = false;
+            MainFrame.NavigationService.Navigate(new Measurement());
+        }
+
+        private void Diagr_Click(object sender, RoutedEventArgs e)
+        {
+            RecordsPopup.IsOpen = false;
+            MainFrame.NavigationService.Navigate(new DiagramPage());
+        }
         private void Logout_Click(object sender, RoutedEventArgs e)
         {
             var result = MessageBox.Show("Выйти из аккаунта?", "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question);
@@ -143,6 +202,12 @@ namespace WpfApp1
         private void ChangePas_Click(object sender, RoutedEventArgs e)
         {
             MainFrame.NavigationService.Navigate(new ChangePassPage());
+        }
+
+        private void SleepButton_Click(object sender, RoutedEventArgs e)
+        {
+            RecordsPopup.IsOpen = false;
+            MainFrame.NavigationService.Navigate(new SleepLogPage());
         }
     }
 }

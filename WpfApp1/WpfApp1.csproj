@@ -111,6 +111,9 @@
     <Compile Include="Pages\ProgramDayEditPage.xaml.cs">
       <DependentUpon>ProgramDayEditPage.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Pages\SleepLogPage.xaml.cs">
+      <DependentUpon>SleepLogPage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Pages\TrainingProgramViewPage.xaml.cs">
       <DependentUpon>TrainingProgramViewPage.xaml</DependentUpon>
     </Compile>
@@ -154,9 +157,6 @@
     </Compile>
     <Compile Include="Pages\ProfilePage.xaml.cs">
       <DependentUpon>ProfilePage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Pages\RecordsPage.xaml.cs">
-      <DependentUpon>RecordsPage.xaml</DependentUpon>
     </Compile>
     <Compile Include="Pages\RegPage.xaml.cs">
       <DependentUpon>RegPage.xaml</DependentUpon>
@@ -237,10 +237,6 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Pages\RecordsPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
     <Page Include="Pages\RegPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -257,6 +253,10 @@
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Page Include="Pages\SleepLogPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Pages\TrainingProgramViewPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>

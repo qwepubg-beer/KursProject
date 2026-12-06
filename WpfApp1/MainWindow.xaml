@@ -25,6 +25,29 @@
             <Button Name="Back" Click="Back_Click" Grid.Row="0" Margin="2">
                 <Image Source="pack://application:,,,/res/Icons/back.ico"/>
             </Button>
+            <Popup x:Name="RecordsPopup" PlacementTarget="{Binding ElementName=Records}" Placement="Right" StaysOpen="True" AllowsTransparency="True" PopupAnimation="Fade" HorizontalOffset="4">
+                <Border Background="White" BorderBrush="#FFB0B0B0"
+            BorderThickness="1" CornerRadius="4" Padding="6">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="8" ShadowDepth="2" Opacity="0.25"/>
+                    </Border.Effect>
+
+                    <StackPanel Width="200"
+                    MouseEnter="PopupContent_MouseEnter"
+                    MouseLeave="PopupContent_MouseLeave">
+                        <Button Name="MealButton" Content="Записать пищу"
+                    Margin="4" Padding="8,4" Click="Meal_Click"/>
+                        <Button Name="ActivityButton" Content="Записать активность"
+                    Margin="4" Padding="8,4" Click="Activity_Click"/>
+                        <Button Name="MeasButton" Content="Измерение"
+                    Margin="4" Padding="8,4" Click="Meas_Click"/>
+                        <Button Name="DiagrButton" Content="Отчёты"
+                    Margin="4" Padding="8,4" Click="Diagr_Click"/>
+                        <Button Name="SleepButton" Content="Отчёты"
+                    Margin="4" Padding="8,4" Click="SleepButton_Click"/>
+                    </StackPanel>
+                </Border>
+            </Popup>
             <Grid Name="User_menu" Grid.Row="1" Grid.RowSpan="4" Visibility="Collapsed" Background="Transparent">
                 <Grid.RowDefinitions>
                     <RowDefinition/>
@@ -35,7 +58,7 @@
                 <Button Name="Account" Click="Account_Click" Grid.Row="0" Margin="2">
                     <Image Source="pack://application:,,,/res/Icons/acc.ico"/>
                 </Button>
-                <Button Name="Records" Click="Records_Click" Grid.Row="1" Margin="2">
+                <Button Name="Records" Click="Records_Click" Grid.Row="1" Margin="2" MouseEnter="Records_MouseEnter" MouseLeave="Records_MouseLeave">
                     <Image Source="pack://application:,,,/res/Icons/record.ico"/>
                 </Button>
                 <Button Name="Measurement" Click="Measurement_Click" Grid.Row="2" Margin="2">
