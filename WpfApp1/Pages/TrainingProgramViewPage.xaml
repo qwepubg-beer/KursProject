@@ -14,14 +14,32 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- Выбор программы -->
-        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-            <TextBlock Text="Программа:" VerticalAlignment="Center" Margin="0,0,8,0"/>
-            <ComboBox x:Name="CmbPrograms" Width="420" DisplayMemberPath="Title"
-                      SelectionChanged="CmbPrograms_SelectionChanged"/>
-        </StackPanel>
+        <!-- ===== Шапка программы ===== -->
+        <Border Grid.Row="0" BorderBrush="#FFCCCCCC" BorderThickness="1"
+                CornerRadius="6" Padding="10" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
 
-        <!-- Дни программы -->
+                <StackPanel>
+                    <TextBlock x:Name="TxtProgramTitle" FontSize="16" FontWeight="Bold"
+                               Text="Загрузка..."/>
+                    <TextBlock x:Name="TxtProgramInfo" Foreground="Gray"
+                               Margin="0,4,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+
+                <Button x:Name="BtnEditProgram"
+                        Grid.Column="1"
+                        Content="Редактировать программу"
+                        Padding="10,3"
+                        VerticalAlignment="Top"
+                        Click="EditProgram_Click"/>
+            </Grid>
+        </Border>
+
+        <!-- ===== Дни ===== -->
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
             <ItemsControl x:Name="IcDays">
                 <ItemsControl.ItemTemplate>
@@ -29,7 +47,6 @@
                         <Border BorderBrush="#FFCCCCCC" BorderThickness="1"
                                 CornerRadius="6" Margin="0,0,0,10" Padding="10">
                             <StackPanel>
-                                <!-- Заголовок дня + кнопка -->
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
@@ -44,7 +61,6 @@
                                             Click="EditDay_Click"/>
                                 </Grid>
 
-                                <!-- Упражнения -->
                                 <ItemsControl ItemsSource="{Binding SortedExercises}" Margin="0,8,0,0">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
@@ -57,27 +73,19 @@
                                                     <ColumnDefinition Width="90"/>
                                                     <ColumnDefinition Width="2*"/>
                                                 </Grid.ColumnDefinitions>
-                                                <TextBlock Grid.Column="0"
-                                                           Text="{Binding OrderIndex}"
+                                                <TextBlock Grid.Column="0" Text="{Binding OrderIndex}"
                                                            Foreground="Gray"/>
-                                                <TextBlock Grid.Column="1"
-                                                           Text="{Binding ExerciseName}"/>
-                                                <TextBlock Grid.Column="2"
-                                                           Text="{Binding SetsReps}"/>
-                                                <TextBlock Grid.Column="3"
-                                                           Text="{Binding WeightDisplay}"/>
-                                                <TextBlock Grid.Column="4"
-                                                           Text="{Binding RestDisplay}"/>
-                                                <TextBlock Grid.Column="5"
-                                                           Text="{Binding Notes}"
-                                                           FontStyle="Italic"
-                                                           Foreground="Gray"/>
+                                                <TextBlock Grid.Column="1" Text="{Binding ExerciseName}"/>
+                                                <TextBlock Grid.Column="2" Text="{Binding SetsReps}"/>
+                                                <TextBlock Grid.Column="3" Text="{Binding WeightDisplay}"/>
+                                                <TextBlock Grid.Column="4" Text="{Binding RestDisplay}"/>
+                                                <TextBlock Grid.Column="5" Text="{Binding Notes}"
+                                                           FontStyle="Italic" Foreground="Gray"/>
                                             </Grid>
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
 
-                                <!-- Заглушка, если упражнений нет -->
                                 <TextBlock Text="Упражнений нет" Foreground="Gray"
                                            FontStyle="Italic" Margin="0,6,0,0">
                                     <TextBlock.Style>

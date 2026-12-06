@@ -24,7 +24,6 @@ namespace WpfApp1
         public int ProgramId { get; set; }
         public byte DayNumber { get; set; }
         public string DayTitle { get; set; }
-        public Nullable<byte> WeekDay { get; set; }
     
         public virtual TrainingPrograms TrainingPrograms { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

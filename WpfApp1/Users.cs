@@ -19,11 +19,9 @@ namespace WpfApp1
         {
             this.Meal = new HashSet<Meal>();
             this.NutritionTargets = new HashSet<NutritionTargets>();
-            this.NutritionTargets1 = new HashSet<NutritionTargets>();
             this.ProgressMeasurements = new HashSet<ProgressMeasurements>();
             this.SleepLogs = new HashSet<SleepLogs>();
             this.TrainingPrograms = new HashSet<TrainingPrograms>();
-            this.TrainingPrograms1 = new HashSet<TrainingPrograms>();
             this.UsersActivity = new HashSet<UsersActivity>();
         }
     
@@ -39,16 +37,12 @@ namespace WpfApp1
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<NutritionTargets> NutritionTargets { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<NutritionTargets> NutritionTargets1 { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<ProgressMeasurements> ProgressMeasurements { get; set; }
         public virtual Roles Roles { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<SleepLogs> SleepLogs { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TrainingPrograms> TrainingPrograms { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TrainingPrograms> TrainingPrograms1 { get; set; }
         public virtual UserProfiles UserProfiles { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<UsersActivity> UsersActivity { get; set; }

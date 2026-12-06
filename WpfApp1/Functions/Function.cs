@@ -69,7 +69,7 @@ namespace WpfApp1
                 .Where(m => m.ClientID == userId && m.Date >= dayStart && m.Date < dayEnd)
                 .SelectMany(m => m.Meal_Foods)
                 .Sum(mf => (double?)((((double?)mf.WeightInG ?? 0.0) / 100.0) *
-                                     (mf.Foods != null ? (mf.Foods.Calories ?? 0.0) : 0.0)))
+                                     (mf.Foods != null ? (mf.Foods.Calories) : 0.0)))
                 ?? 0.0;
 
             return totalCalories;

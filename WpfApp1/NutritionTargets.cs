@@ -16,15 +16,12 @@ namespace WpfApp1
     {
         public int TargetId { get; set; }
         public System.DateTime ValidFrom { get; set; }
-        public System.DateTime ValidTo { get; set; }
-        public int CaloriesTarget { get; set; }
+        public Nullable<System.DateTime> ValidTo { get; set; }
         public int ProteinTargetG { get; set; }
         public int FatTargetG { get; set; }
         public int CarbsTargetG { get; set; }
-        public Nullable<int> UserID { get; set; }
-        public Nullable<int> TrainerID { get; set; }
+        public int UserID { get; set; }
     
         public virtual Users Users { get; set; }
-        public virtual Users Users1 { get; set; }
     }
 }

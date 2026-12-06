@@ -1,0 +1,123 @@
+﻿<Page x:Class="WpfApp1.Pages.NutritionPlanPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:WpfApp1.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="NutritionPlanPage">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="1" Text="План питания"
+                       FontSize="18" FontWeight="Bold"
+                       VerticalAlignment="Center" Margin="12,0,0,0"/>
+        </Grid>
+        <Border Grid.Row="1" BorderThickness="1"
+                Background="white" CornerRadius="6"
+                Padding="10" Margin="0,10,0,10">
+            <StackPanel>
+                <TextBlock Text="Текущая цель" FontWeight="Bold" Margin="0,0,0,6"/>
+                <TextBlock x:Name="TxtCurrent" FontSize="14" TextWrapping="Wrap"/>
+            </StackPanel>
+        </Border>
+        <Border Grid.Row="2" BorderBrush="#FFCCCCCC" BorderThickness="1"
+                CornerRadius="6" Padding="12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="140"/>
+                    <ColumnDefinition Width="140"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="110"/>
+                    <ColumnDefinition Width="140"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Период -->
+                <TextBlock Text="Действует с:" VerticalAlignment="Center"/>
+                <DatePicker x:Name="DpFrom" Grid.Column="1"
+                            Margin="0,2" Width="130"
+                            SelectedDateChanged="Period_Changed"/>
+
+                <CheckBox x:Name="ChkNoEnd" Grid.Column="3"
+                          Content="Бессрочно" VerticalAlignment="Center"
+                          Margin="0,2,8,0"
+                          Checked="ChkNoEnd_Changed"
+                          Unchecked="ChkNoEnd_Changed"/>
+
+                <DatePicker x:Name="DpTo" Grid.Column="4"
+                            Margin="0,2" Width="130"
+                            SelectedDateChanged="Period_Changed"/>
+
+                <!-- БЖУ -->
+                <TextBlock Grid.Row="1" Text="Белки, г:"
+                           VerticalAlignment="Center" Margin="0,8,0,0"/>
+                <TextBox Grid.Row="1" Grid.Column="1" x:Name="TxtProtein"
+                         Margin="0,8,0,0"
+                         PreviewTextInput="NumberOnly_PreviewTextInput"
+                         TextChanged="Macros_TextChanged"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="3" Text="Жиры, г:"
+                           VerticalAlignment="Center" HorizontalAlignment="Right"
+                           Margin="0,8,8,0"/>
+                <TextBox Grid.Row="1" Grid.Column="4" x:Name="TxtFat"
+                         Margin="0,8,0,0"
+                         PreviewTextInput="NumberOnly_PreviewTextInput"
+                         TextChanged="Macros_TextChanged"/>
+
+                <TextBlock Grid.Row="2" Text="Углеводы, г:"
+                           VerticalAlignment="Center" Margin="0,8,0,0"/>
+                <TextBox Grid.Row="2" Grid.Column="1" x:Name="TxtCarbs"
+                         Margin="0,8,0,0"
+                         PreviewTextInput="NumberOnly_PreviewTextInput"
+                         TextChanged="Macros_TextChanged"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="3" Text="Калории:"
+                           VerticalAlignment="Center" HorizontalAlignment="Right"
+                           Margin="0,8,8,0"/>
+                <TextBlock Grid.Row="2" Grid.Column="4" x:Name="TxtKcal"
+                           VerticalAlignment="Center" FontSize="15"
+                           FontWeight="Bold" Margin="0,8,0,0"/>
+
+                <!-- Статус -->
+                <TextBlock Grid.Row="3" Grid.ColumnSpan="6" x:Name="TxtStatus"
+                           Margin="0,10,0,0" Foreground="DimGray"
+                           FontStyle="Italic" TextWrapping="Wrap"/>
+            </Grid>
+        </Border>
+
+        <!-- ===== Кнопки + история ===== -->
+        <Grid Grid.Row="3" Margin="0,10,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="BtnDelete" Content="Удалить"
+                        Padding="12,4" Margin="0,0,8,0"
+                        Click="Delete_Click" IsEnabled="False"/>
+                <Button Content="Сохранить" Padding="14,4"
+                        Click="Save_Click"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>

@@ -1,0 +1,72 @@
+﻿<Window x:Class="WpfApp1.windows.ProgramEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp1.windows"
+        mc:Ignorable="d"
+        Title="ProgramEditWindow" Height="450" Width="800">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="130"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Название -->
+        <TextBlock Text="Название:" VerticalAlignment="Center"/>
+        <TextBox x:Name="TxtTitle" Grid.Column="1" Margin="0,4"/>
+
+        <!-- Цель -->
+        <TextBlock Grid.Row="1" Text="Цель:" VerticalAlignment="Center"/>
+        <ComboBox x:Name="CmbGoal" Grid.Row="1" Grid.Column="1" Margin="0,4"
+                  DisplayMemberPath="Name"
+                  SelectedValuePath="GoalId"/>
+
+        <!-- Начало -->
+        <TextBlock Grid.Row="2" Text="Дата начала:" VerticalAlignment="Center"/>
+        <DatePicker x:Name="DpStart" Grid.Row="2" Grid.Column="1" Margin="0,4"/>
+
+        <!-- Конец -->
+        <TextBlock Grid.Row="3" Text="Дата окончания:" VerticalAlignment="Center"/>
+        <Grid Grid.Row="3" Grid.Column="1" Margin="0,4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <DatePicker x:Name="DpEnd"/>
+            <CheckBox x:Name="ChkNoEnd" Grid.Column="1"
+                      Content="Бессрочно" Margin="8,0,0,0"
+                      VerticalAlignment="Center"
+                      Checked="ChkNoEnd_Changed"
+                      Unchecked="ChkNoEnd_Changed"/>
+        </Grid>
+
+        <!-- Заметки -->
+        <TextBlock Grid.Row="4" Text="Заметки:" VerticalAlignment="Top" Margin="0,4,0,0"/>
+        <TextBox x:Name="TxtNotes" Grid.Row="4" Grid.Column="1" Margin="0,4"
+                 AcceptsReturn="True" TextWrapping="Wrap"
+                 Height="100" VerticalScrollBarVisibility="Auto"/>
+
+        <!-- Ошибки -->
+        <TextBlock Grid.Row="5" Grid.ColumnSpan="2" x:Name="TxtError"
+                   Foreground="Red" Margin="0,8,0,0" TextWrapping="Wrap"/>
+
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="6" Grid.ColumnSpan="2"
+                    Orientation="Horizontal" HorizontalAlignment="Right"
+                    Margin="0,10,0,0">
+            <Button Content="Сохранить" Padding="14,4" Margin="0,0,8,0"
+                    IsDefault="True" Click="Save_Click"/>
+            <Button Content="Отмена" Padding="14,4" IsCancel="True"/>
+        </StackPanel>
+    </Grid> 
+</Window>

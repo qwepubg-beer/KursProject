@@ -58,14 +58,11 @@
                 <Button Name="Account" Click="Account_Click" Grid.Row="0" Margin="2">
                     <Image Source="pack://application:,,,/res/Icons/acc.ico"/>
                 </Button>
-                <Button Name="Records" Click="Records_Click" Grid.Row="1" Margin="2" MouseEnter="Records_MouseEnter" MouseLeave="Records_MouseLeave">
+                <Button Name="Records" Grid.Row="1" Margin="2" MouseEnter="Records_MouseEnter" MouseLeave="Records_MouseLeave">
                     <Image Source="pack://application:,,,/res/Icons/record.ico"/>
                 </Button>
-                <Button Name="Measurement" Click="Measurement_Click" Grid.Row="2" Margin="2">
-                    <Image Source="pack://application:,,,/res/Icons/measurement.ico"/>
-                </Button>
-                <Button Name="Diagrams" Click="Diagrams_Click" Grid.Row="3" Margin="2">
-                    <Image Source="pack://application:,,,/res/Icons/diagram.ico"/>
+                <Button Name="Traning" Grid.Row="2" Margin="2" Click="Traning_Click">
+                    <Image Source="pack://application:,,,/res/Icons/record.ico"/>
                 </Button>
             </Grid>
             <Grid Name="Admin_menu" Grid.Row="1" Grid.RowSpan="3" Visibility="Collapsed" Background="Transparent">

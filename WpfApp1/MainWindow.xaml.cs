@@ -209,5 +209,10 @@ namespace WpfApp1
             RecordsPopup.IsOpen = false;
             MainFrame.NavigationService.Navigate(new SleepLogPage());
         }
+
+        private void Traning_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.NavigationService.Navigate(new TrainingProgramViewPage());
+        }
     }
 }

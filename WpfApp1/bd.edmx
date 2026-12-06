@@ -13,20 +13,6 @@
           <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="MET" Type="float" Nullable="false" />
         </EntityType>
-        <EntityType Name="Equipment">
-          <Key>
-            <PropertyRef Name="EquipmentId" />
-          </Key>
-          <Property Name="EquipmentId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="Name" Type="nvarchar" MaxLength="64" Nullable="false" />
-        </EntityType>
-        <EntityType Name="ExerciseCategories">
-          <Key>
-            <PropertyRef Name="CategoryId" />
-          </Key>
-          <Property Name="CategoryId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="Name" Type="nvarchar" MaxLength="64" Nullable="false" />
-        </EntityType>
         <EntityType Name="Exercises">
           <Key>
             <PropertyRef Name="ExerciseId" />
@@ -34,10 +20,7 @@
           <Property Name="ExerciseId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Name" Type="nvarchar" MaxLength="128" Nullable="false" />
           <Property Name="Description" Type="nvarchar(max)" />
-          <Property Name="CategoryId" Type="int" Nullable="false" />
           <Property Name="MuscleGroupId" Type="int" Nullable="false" />
-          <Property Name="EquipmentId" Type="int" Nullable="false" />
-          <Property Name="VideoUrl" Type="nvarchar" MaxLength="260" />
           <Property Name="ImagePath" Type="nvarchar" MaxLength="260" />
         </EntityType>
         <EntityType Name="FoodCategories">
@@ -54,7 +37,6 @@
           <Property Name="FoodId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="CategoryId" Type="int" Nullable="false" />
-          <Property Name="Calories" Type="float" />
           <Property Name="ProteinG" Type="float" Nullable="false" />
           <Property Name="FatG" Type="float" Nullable="false" />
           <Property Name="CarbsG" Type="float" Nullable="false" />
@@ -91,7 +73,6 @@
           </Key>
           <Property Name="MuscleGroupId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Name" Type="nvarchar" MaxLength="64" Nullable="false" />
-          <Property Name="ParentId" Type="int" />
         </EntityType>
         <EntityType Name="NutritionTargets">
           <Key>
@@ -99,13 +80,11 @@
           </Key>
           <Property Name="TargetId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="ValidFrom" Type="date" Nullable="false" />
-          <Property Name="ValidTo" Type="date" Nullable="false" />
-          <Property Name="CaloriesTarget" Type="int" Nullable="false" />
+          <Property Name="ValidTo" Type="date" />
           <Property Name="ProteinTargetG" Type="int" Nullable="false" />
           <Property Name="FatTargetG" Type="int" Nullable="false" />
           <Property Name="CarbsTargetG" Type="int" Nullable="false" />
-          <Property Name="UserID" Type="int" />
-          <Property Name="TrainerID" Type="int" />
+          <Property Name="UserID" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="ProgramDays">
           <Key>
@@ -115,7 +94,6 @@
           <Property Name="ProgramId" Type="int" Nullable="false" />
           <Property Name="DayNumber" Type="tinyint" Nullable="false" />
           <Property Name="DayTitle" Type="varchar" MaxLength="64" />
-          <Property Name="WeekDay" Type="tinyint" />
         </EntityType>
         <EntityType Name="ProgramExercises">
           <Key>
@@ -126,8 +104,8 @@
           <Property Name="ExerciseId" Type="int" Nullable="false" />
           <Property Name="OrderIndex" Type="smallint" Nullable="false" />
           <Property Name="Sets" Type="tinyint" Nullable="false" />
-          <Property Name="Reps" Type="int" />
-          <Property Name="WeightKg" Type="float" />
+          <Property Name="Reps" Type="int" Nullable="false" />
+          <Property Name="PersentOfOneRepMax" Type="int" />
           <Property Name="RestSeconds" Type="smallint" />
           <Property Name="Notes" Type="varchar" MaxLength="255" />
         </EntityType>
@@ -152,7 +130,6 @@
           </Key>
           <Property Name="RoleId" Type="int" Nullable="false" />
           <Property Name="Name" Type="nvarchar" MaxLength="64" Nullable="false" />
-          <Property Name="Description" Type="nvarchar" MaxLength="255" />
         </EntityType>
         <EntityType Name="SleepLogs">
           <Key>
@@ -171,6 +148,16 @@
           <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
         </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
         <EntityType Name="TrainingPrograms">
           <Key>
             <PropertyRef Name="ProgramId" />
@@ -180,11 +167,9 @@
           <Property Name="GoalId" Type="int" Nullable="false" />
           <Property Name="StartDate" Type="date" Nullable="false" />
           <Property Name="EndDate" Type="date" />
-          <Property Name="SessionsPerWeek" Type="tinyint" Nullable="false" />
           <Property Name="Notes" Type="nvarchar(max)" />
           <Property Name="UpdatedAt" Type="date" />
           <Property Name="ClientID" Type="int" Nullable="false" />
-          <Property Name="TrainerID" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="UserProfiles">
           <Key>
@@ -224,30 +209,6 @@
           <Property Name="TimeMin" Type="int" Nullable="false" />
           <Property Name="Date" Type="date" Nullable="false" />
         </EntityType>
-        <Association Name="FK__Exercises__Categ__797309D9">
-          <End Role="ExerciseCategories" Type="Self.ExerciseCategories" Multiplicity="1" />
-          <End Role="Exercises" Type="Self.Exercises" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="ExerciseCategories">
-              <PropertyRef Name="CategoryId" />
-            </Principal>
-            <Dependent Role="Exercises">
-              <PropertyRef Name="CategoryId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK__Exercises__Equip__7B5B524B">
-          <End Role="Equipment" Type="Self.Equipment" Multiplicity="1" />
-          <End Role="Exercises" Type="Self.Exercises" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Equipment">
-              <PropertyRef Name="EquipmentId" />
-            </Principal>
-            <Dependent Role="Exercises">
-              <PropertyRef Name="EquipmentId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK__Exercises__Muscl__7A672E12">
           <End Role="MuscleGroups" Type="Self.MuscleGroups" Multiplicity="1" />
           <End Role="Exercises" Type="Self.Exercises" Multiplicity="*" />
@@ -369,7 +330,7 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_NutritionTargets_Users">
-          <End Role="Users" Type="Self.Users" Multiplicity="0..1" />
+          <End Role="Users" Type="Self.Users" Multiplicity="1" />
           <End Role="NutritionTargets" Type="Self.NutritionTargets" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Users">
@@ -377,18 +338,6 @@
             </Principal>
             <Dependent Role="NutritionTargets">
               <PropertyRef Name="UserID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_NutritionTargets_Users1">
-          <End Role="Users" Type="Self.Users" Multiplicity="0..1" />
-          <End Role="NutritionTargets" Type="Self.NutritionTargets" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Users">
-              <PropertyRef Name="UserId" />
-            </Principal>
-            <Dependent Role="NutritionTargets">
-              <PropertyRef Name="TrainerID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -425,18 +374,6 @@
             </Principal>
             <Dependent Role="TrainingPrograms">
               <PropertyRef Name="ClientID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TrainingPrograms_Users1">
-          <End Role="Users" Type="Self.Users" Multiplicity="1" />
-          <End Role="TrainingPrograms" Type="Self.TrainingPrograms" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Users">
-              <PropertyRef Name="UserId" />
-            </Principal>
-            <Dependent Role="TrainingPrograms">
-              <PropertyRef Name="TrainerID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -502,8 +439,6 @@
         </Association>
         <EntityContainer Name="Хранилище KursModelContainer">
           <EntitySet Name="Activity" EntityType="Self.Activity" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="Equipment" EntityType="Self.Equipment" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="ExerciseCategories" EntityType="Self.ExerciseCategories" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Exercises" EntityType="Self.Exercises" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="FoodCategories" EntityType="Self.FoodCategories" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Foods" EntityType="Self.Foods" Schema="dbo" store:Type="Tables" />
@@ -518,18 +453,11 @@
           <EntitySet Name="Roles" EntityType="Self.Roles" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SleepLogs" EntityType="Self.SleepLogs" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Styles" EntityType="Self.Styles" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TrainingPrograms" EntityType="Self.TrainingPrograms" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UserProfiles" EntityType="Self.UserProfiles" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Users" EntityType="Self.Users" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UsersActivity" EntityType="Self.UsersActivity" Schema="dbo" store:Type="Tables" />
-          <AssociationSet Name="FK__Exercises__Categ__797309D9" Association="Self.FK__Exercises__Categ__797309D9">
-            <End Role="ExerciseCategories" EntitySet="ExerciseCategories" />
-            <End Role="Exercises" EntitySet="Exercises" />
-          </AssociationSet>
-          <AssociationSet Name="FK__Exercises__Equip__7B5B524B" Association="Self.FK__Exercises__Equip__7B5B524B">
-            <End Role="Equipment" EntitySet="Equipment" />
-            <End Role="Exercises" EntitySet="Exercises" />
-          </AssociationSet>
           <AssociationSet Name="FK__Exercises__Muscl__7A672E12" Association="Self.FK__Exercises__Muscl__7A672E12">
             <End Role="MuscleGroups" EntitySet="MuscleGroups" />
             <End Role="Exercises" EntitySet="Exercises" />
@@ -574,10 +502,6 @@
             <End Role="Users" EntitySet="Users" />
             <End Role="NutritionTargets" EntitySet="NutritionTargets" />
           </AssociationSet>
-          <AssociationSet Name="FK_NutritionTargets_Users1" Association="Self.FK_NutritionTargets_Users1">
-            <End Role="Users" EntitySet="Users" />
-            <End Role="NutritionTargets" EntitySet="NutritionTargets" />
-          </AssociationSet>
           <AssociationSet Name="FK_ProgressMeasurements_Users" Association="Self.FK_ProgressMeasurements_Users">
             <End Role="Users" EntitySet="Users" />
             <End Role="ProgressMeasurements" EntitySet="ProgressMeasurements" />
@@ -587,10 +511,6 @@
             <End Role="SleepLogs" EntitySet="SleepLogs" />
           </AssociationSet>
           <AssociationSet Name="FK_TrainingPrograms_Users" Association="Self.FK_TrainingPrograms_Users">
-            <End Role="Users" EntitySet="Users" />
-            <End Role="TrainingPrograms" EntitySet="TrainingPrograms" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TrainingPrograms_Users1" Association="Self.FK_TrainingPrograms_Users1">
             <End Role="Users" EntitySet="Users" />
             <End Role="TrainingPrograms" EntitySet="TrainingPrograms" />
           </AssociationSet>
@@ -629,22 +549,6 @@
           <Property Name="MET" Type="Double" Nullable="false" />
           <NavigationProperty Name="UsersActivity" Relationship="Self.FK_UsersActivity_Activity" FromRole="Activity" ToRole="UsersActivity" />
         </EntityType>
-        <EntityType Name="Equipment">
-          <Key>
-            <PropertyRef Name="EquipmentId" />
-          </Key>
-          <Property Name="EquipmentId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Name" Type="String" MaxLength="64" FixedLength="false" Unicode="true" Nullable="false" />
-          <NavigationProperty Name="Exercises" Relationship="Self.FK__Exercises__Equip__7B5B524B" FromRole="Equipment" ToRole="Exercises" />
-        </EntityType>
-        <EntityType Name="ExerciseCategories">
-          <Key>
-            <PropertyRef Name="CategoryId" />
-          </Key>
-          <Property Name="CategoryId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Name" Type="String" MaxLength="64" FixedLength="false" Unicode="true" Nullable="false" />
-          <NavigationProperty Name="Exercises" Relationship="Self.FK__Exercises__Categ__797309D9" FromRole="ExerciseCategories" ToRole="Exercises" />
-        </EntityType>
         <EntityType Name="Exercises">
           <Key>
             <PropertyRef Name="ExerciseId" />
@@ -652,13 +556,8 @@
           <Property Name="ExerciseId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="Name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
-          <Property Name="CategoryId" Type="Int32" Nullable="false" />
           <Property Name="MuscleGroupId" Type="Int32" Nullable="false" />
-          <Property Name="EquipmentId" Type="Int32" Nullable="false" />
-          <Property Name="VideoUrl" Type="String" MaxLength="260" FixedLength="false" Unicode="true" />
           <Property Name="ImagePath" Type="String" MaxLength="260" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="Equipment" Relationship="Self.FK__Exercises__Equip__7B5B524B" FromRole="Exercises" ToRole="Equipment" />
-          <NavigationProperty Name="ExerciseCategories" Relationship="Self.FK__Exercises__Categ__797309D9" FromRole="Exercises" ToRole="ExerciseCategories" />
           <NavigationProperty Name="MuscleGroups" Relationship="Self.FK__Exercises__Muscl__7A672E12" FromRole="Exercises" ToRole="MuscleGroups" />
           <NavigationProperty Name="ProgramExercises" Relationship="Self.FK__ProgramEx__Exerc__01142BA1" FromRole="Exercises" ToRole="ProgramExercises" />
         </EntityType>
@@ -677,7 +576,6 @@
           <Property Name="FoodId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="CategoryId" Type="Int32" Nullable="false" />
-          <Property Name="Calories" Type="Double" />
           <Property Name="ProteinG" Type="Double" Nullable="false" />
           <Property Name="FatG" Type="Double" Nullable="false" />
           <Property Name="CarbsG" Type="Double" Nullable="false" />
@@ -722,7 +620,6 @@
           </Key>
           <Property Name="MuscleGroupId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="Name" Type="String" MaxLength="64" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="ParentId" Type="Int32" />
           <NavigationProperty Name="Exercises" Relationship="Self.FK__Exercises__Muscl__7A672E12" FromRole="MuscleGroups" ToRole="Exercises" />
         </EntityType>
         <EntityType Name="NutritionTargets">
@@ -731,15 +628,12 @@
           </Key>
           <Property Name="TargetId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="ValidFrom" Type="DateTime" Nullable="false" Precision="0" />
-          <Property Name="ValidTo" Type="DateTime" Nullable="false" Precision="0" />
-          <Property Name="CaloriesTarget" Type="Int32" Nullable="false" />
+          <Property Name="ValidTo" Type="DateTime" Precision="0" />
           <Property Name="ProteinTargetG" Type="Int32" Nullable="false" />
           <Property Name="FatTargetG" Type="Int32" Nullable="false" />
           <Property Name="CarbsTargetG" Type="Int32" Nullable="false" />
-          <Property Name="UserID" Type="Int32" />
-          <Property Name="TrainerID" Type="Int32" />
+          <Property Name="UserID" Type="Int32" Nullable="false" />
           <NavigationProperty Name="Users" Relationship="Self.FK_NutritionTargets_Users" FromRole="NutritionTargets" ToRole="Users" />
-          <NavigationProperty Name="Users1" Relationship="Self.FK_NutritionTargets_Users1" FromRole="NutritionTargets" ToRole="Users" />
         </EntityType>
         <EntityType Name="ProgramDays">
           <Key>
@@ -749,7 +643,6 @@
           <Property Name="ProgramId" Type="Int32" Nullable="false" />
           <Property Name="DayNumber" Type="Byte" Nullable="false" />
           <Property Name="DayTitle" Type="String" MaxLength="64" FixedLength="false" Unicode="false" />
-          <Property Name="WeekDay" Type="Byte" />
           <NavigationProperty Name="TrainingPrograms" Relationship="Self.FK__ProgramDa__Progr__7F2BE32F" FromRole="ProgramDays" ToRole="TrainingPrograms" />
           <NavigationProperty Name="ProgramExercises" Relationship="Self.FK__ProgramEx__Progr__00200768" FromRole="ProgramDays" ToRole="ProgramExercises" />
         </EntityType>
@@ -762,8 +655,8 @@
           <Property Name="ExerciseId" Type="Int32" Nullable="false" />
           <Property Name="OrderIndex" Type="Int16" Nullable="false" />
           <Property Name="Sets" Type="Byte" Nullable="false" />
-          <Property Name="Reps" Type="Int32" />
-          <Property Name="WeightKg" Type="Double" />
+          <Property Name="Reps" Type="Int32" Nullable="false" />
+          <Property Name="PersentOfOneRepMax" Type="Int32" />
           <Property Name="RestSeconds" Type="Int16" />
           <Property Name="Notes" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="Exercises" Relationship="Self.FK__ProgramEx__Exerc__01142BA1" FromRole="ProgramExercises" ToRole="Exercises" />
@@ -791,7 +684,6 @@
           </Key>
           <Property Name="RoleId" Type="Int32" Nullable="false" />
           <Property Name="Name" Type="String" MaxLength="64" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="Description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="Users" Relationship="Self.FK_Users_Roles" FromRole="Roles" ToRole="Users" />
         </EntityType>
         <EntityType Name="SleepLogs">
@@ -813,6 +705,16 @@
           <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
           <NavigationProperty Name="UserProfiles" Relationship="Self.FK_UserProfiles_Styles" FromRole="Styles" ToRole="UserProfiles" />
         </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
         <EntityType Name="TrainingPrograms">
           <Key>
             <PropertyRef Name="ProgramId" />
@@ -822,15 +724,12 @@
           <Property Name="GoalId" Type="Int32" Nullable="false" />
           <Property Name="StartDate" Type="DateTime" Nullable="false" Precision="0" />
           <Property Name="EndDate" Type="DateTime" Precision="0" />
-          <Property Name="SessionsPerWeek" Type="Byte" Nullable="false" />
           <Property Name="Notes" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
           <Property Name="UpdatedAt" Type="DateTime" Precision="0" />
           <Property Name="ClientID" Type="Int32" Nullable="false" />
-          <Property Name="TrainerID" Type="Int32" Nullable="false" />
           <NavigationProperty Name="Goals" Relationship="Self.FK__TrainingP__GoalI__7E37BEF6" FromRole="TrainingPrograms" ToRole="Goals" />
           <NavigationProperty Name="ProgramDays" Relationship="Self.FK__ProgramDa__Progr__7F2BE32F" FromRole="TrainingPrograms" ToRole="ProgramDays" />
           <NavigationProperty Name="Users" Relationship="Self.FK_TrainingPrograms_Users" FromRole="TrainingPrograms" ToRole="Users" />
-          <NavigationProperty Name="Users1" Relationship="Self.FK_TrainingPrograms_Users1" FromRole="TrainingPrograms" ToRole="Users" />
         </EntityType>
         <EntityType Name="UserProfiles">
           <Key>
@@ -864,12 +763,10 @@
           <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="0" />
           <NavigationProperty Name="Meal" Relationship="Self.FK_MealPlans_Users" FromRole="Users" ToRole="Meal" />
           <NavigationProperty Name="NutritionTargets" Relationship="Self.FK_NutritionTargets_Users" FromRole="Users" ToRole="NutritionTargets" />
-          <NavigationProperty Name="NutritionTargets1" Relationship="Self.FK_NutritionTargets_Users1" FromRole="Users" ToRole="NutritionTargets" />
           <NavigationProperty Name="ProgressMeasurements" Relationship="Self.FK_ProgressMeasurements_Users" FromRole="Users" ToRole="ProgressMeasurements" />
           <NavigationProperty Name="Roles" Relationship="Self.FK_Users_Roles" FromRole="Users" ToRole="Roles" />
           <NavigationProperty Name="SleepLogs" Relationship="Self.FK_SleepLogs_Users" FromRole="Users" ToRole="SleepLogs" />
           <NavigationProperty Name="TrainingPrograms" Relationship="Self.FK_TrainingPrograms_Users" FromRole="Users" ToRole="TrainingPrograms" />
-          <NavigationProperty Name="TrainingPrograms1" Relationship="Self.FK_TrainingPrograms_Users1" FromRole="Users" ToRole="TrainingPrograms" />
           <NavigationProperty Name="UserProfiles" Relationship="Self.FK_UserProfiles_Users1" FromRole="Users" ToRole="UserProfiles" />
           <NavigationProperty Name="UsersActivity" Relationship="Self.FK_UsersActivity_Users" FromRole="Users" ToRole="UsersActivity" />
         </EntityType>
@@ -894,30 +791,6 @@
             </Principal>
             <Dependent Role="UsersActivity">
               <PropertyRef Name="ActivityID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK__Exercises__Equip__7B5B524B">
-          <End Role="Equipment" Type="Self.Equipment" Multiplicity="1" />
-          <End Role="Exercises" Type="Self.Exercises" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Equipment">
-              <PropertyRef Name="EquipmentId" />
-            </Principal>
-            <Dependent Role="Exercises">
-              <PropertyRef Name="EquipmentId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK__Exercises__Categ__797309D9">
-          <End Role="ExerciseCategories" Type="Self.ExerciseCategories" Multiplicity="1" />
-          <End Role="Exercises" Type="Self.Exercises" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="ExerciseCategories">
-              <PropertyRef Name="CategoryId" />
-            </Principal>
-            <Dependent Role="Exercises">
-              <PropertyRef Name="CategoryId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -1018,7 +891,7 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_NutritionTargets_Users">
-          <End Role="Users" Type="Self.Users" Multiplicity="0..1" />
+          <End Role="Users" Type="Self.Users" Multiplicity="1" />
           <End Role="NutritionTargets" Type="Self.NutritionTargets" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Users">
@@ -1026,18 +899,6 @@
             </Principal>
             <Dependent Role="NutritionTargets">
               <PropertyRef Name="UserID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_NutritionTargets_Users1">
-          <End Role="Users" Type="Self.Users" Multiplicity="0..1" />
-          <End Role="NutritionTargets" Type="Self.NutritionTargets" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Users">
-              <PropertyRef Name="UserId" />
-            </Principal>
-            <Dependent Role="NutritionTargets">
-              <PropertyRef Name="TrainerID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -1125,18 +986,6 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_TrainingPrograms_Users1">
-          <End Role="Users" Type="Self.Users" Multiplicity="1" />
-          <End Role="TrainingPrograms" Type="Self.TrainingPrograms" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Users">
-              <PropertyRef Name="UserId" />
-            </Principal>
-            <Dependent Role="TrainingPrograms">
-              <PropertyRef Name="TrainerID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_UserProfiles_Users1">
           <End Role="Users" Type="Self.Users" Multiplicity="1" />
           <End Role="UserProfiles" Type="Self.UserProfiles" Multiplicity="0..1" />
@@ -1163,8 +1012,6 @@
         </Association>
         <EntityContainer Name="KursEntities" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="Activity" EntityType="Self.Activity" />
-          <EntitySet Name="Equipment" EntityType="Self.Equipment" />
-          <EntitySet Name="ExerciseCategories" EntityType="Self.ExerciseCategories" />
           <EntitySet Name="Exercises" EntityType="Self.Exercises" />
           <EntitySet Name="FoodCategories" EntityType="Self.FoodCategories" />
           <EntitySet Name="Foods" EntityType="Self.Foods" />
@@ -1179,6 +1026,7 @@
           <EntitySet Name="Roles" EntityType="Self.Roles" />
           <EntitySet Name="SleepLogs" EntityType="Self.SleepLogs" />
           <EntitySet Name="Styles" EntityType="Self.Styles" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
           <EntitySet Name="TrainingPrograms" EntityType="Self.TrainingPrograms" />
           <EntitySet Name="UserProfiles" EntityType="Self.UserProfiles" />
           <EntitySet Name="Users" EntityType="Self.Users" />
@@ -1186,14 +1034,6 @@
           <AssociationSet Name="FK_UsersActivity_Activity" Association="Self.FK_UsersActivity_Activity">
             <End Role="Activity" EntitySet="Activity" />
             <End Role="UsersActivity" EntitySet="UsersActivity" />
-          </AssociationSet>
-          <AssociationSet Name="FK__Exercises__Equip__7B5B524B" Association="Self.FK__Exercises__Equip__7B5B524B">
-            <End Role="Equipment" EntitySet="Equipment" />
-            <End Role="Exercises" EntitySet="Exercises" />
-          </AssociationSet>
-          <AssociationSet Name="FK__Exercises__Categ__797309D9" Association="Self.FK__Exercises__Categ__797309D9">
-            <End Role="ExerciseCategories" EntitySet="ExerciseCategories" />
-            <End Role="Exercises" EntitySet="Exercises" />
           </AssociationSet>
           <AssociationSet Name="FK__Exercises__Muscl__7A672E12" Association="Self.FK__Exercises__Muscl__7A672E12">
             <End Role="MuscleGroups" EntitySet="MuscleGroups" />
@@ -1231,10 +1071,6 @@
             <End Role="Users" EntitySet="Users" />
             <End Role="NutritionTargets" EntitySet="NutritionTargets" />
           </AssociationSet>
-          <AssociationSet Name="FK_NutritionTargets_Users1" Association="Self.FK_NutritionTargets_Users1">
-            <End Role="Users" EntitySet="Users" />
-            <End Role="NutritionTargets" EntitySet="NutritionTargets" />
-          </AssociationSet>
           <AssociationSet Name="FK__ProgramDa__Progr__7F2BE32F" Association="Self.FK__ProgramDa__Progr__7F2BE32F">
             <End Role="TrainingPrograms" EntitySet="TrainingPrograms" />
             <End Role="ProgramDays" EntitySet="ProgramDays" />
@@ -1263,10 +1099,6 @@
             <End Role="Users" EntitySet="Users" />
             <End Role="TrainingPrograms" EntitySet="TrainingPrograms" />
           </AssociationSet>
-          <AssociationSet Name="FK_TrainingPrograms_Users1" Association="Self.FK_TrainingPrograms_Users1">
-            <End Role="Users" EntitySet="Users" />
-            <End Role="TrainingPrograms" EntitySet="TrainingPrograms" />
-          </AssociationSet>
           <AssociationSet Name="FK_UserProfiles_Users1" Association="Self.FK_UserProfiles_Users1">
             <End Role="Users" EntitySet="Users" />
             <End Role="UserProfiles" EntitySet="UserProfiles" />
@@ -1291,32 +1123,13 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="Equipment">
-            <EntityTypeMapping TypeName="KursModel.Equipment">
-              <MappingFragment StoreEntitySet="Equipment">
-                <ScalarProperty Name="EquipmentId" ColumnName="EquipmentId" />
-                <ScalarProperty Name="Name" ColumnName="Name" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="ExerciseCategories">
-            <EntityTypeMapping TypeName="KursModel.ExerciseCategories">
-              <MappingFragment StoreEntitySet="ExerciseCategories">
-                <ScalarProperty Name="CategoryId" ColumnName="CategoryId" />
-                <ScalarProperty Name="Name" ColumnName="Name" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="Exercises">
             <EntityTypeMapping TypeName="KursModel.Exercises">
               <MappingFragment StoreEntitySet="Exercises">
                 <ScalarProperty Name="ExerciseId" ColumnName="ExerciseId" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="Description" ColumnName="Description" />
-                <ScalarProperty Name="CategoryId" ColumnName="CategoryId" />
                 <ScalarProperty Name="MuscleGroupId" ColumnName="MuscleGroupId" />
-                <ScalarProperty Name="EquipmentId" ColumnName="EquipmentId" />
-                <ScalarProperty Name="VideoUrl" ColumnName="VideoUrl" />
                 <ScalarProperty Name="ImagePath" ColumnName="ImagePath" />
               </MappingFragment>
             </EntityTypeMapping>
@@ -1335,7 +1148,6 @@
                 <ScalarProperty Name="FoodId" ColumnName="FoodId" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="CategoryId" ColumnName="CategoryId" />
-                <ScalarProperty Name="Calories" ColumnName="Calories" />
                 <ScalarProperty Name="ProteinG" ColumnName="ProteinG" />
                 <ScalarProperty Name="FatG" ColumnName="FatG" />
                 <ScalarProperty Name="CarbsG" ColumnName="CarbsG" />
@@ -1376,7 +1188,6 @@
               <MappingFragment StoreEntitySet="MuscleGroups">
                 <ScalarProperty Name="MuscleGroupId" ColumnName="MuscleGroupId" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
-                <ScalarProperty Name="ParentId" ColumnName="ParentId" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -1386,12 +1197,10 @@
                 <ScalarProperty Name="TargetId" ColumnName="TargetId" />
                 <ScalarProperty Name="ValidFrom" ColumnName="ValidFrom" />
                 <ScalarProperty Name="ValidTo" ColumnName="ValidTo" />
-                <ScalarProperty Name="CaloriesTarget" ColumnName="CaloriesTarget" />
                 <ScalarProperty Name="ProteinTargetG" ColumnName="ProteinTargetG" />
                 <ScalarProperty Name="FatTargetG" ColumnName="FatTargetG" />
                 <ScalarProperty Name="CarbsTargetG" ColumnName="CarbsTargetG" />
                 <ScalarProperty Name="UserID" ColumnName="UserID" />
-                <ScalarProperty Name="TrainerID" ColumnName="TrainerID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -1402,7 +1211,6 @@
                 <ScalarProperty Name="ProgramId" ColumnName="ProgramId" />
                 <ScalarProperty Name="DayNumber" ColumnName="DayNumber" />
                 <ScalarProperty Name="DayTitle" ColumnName="DayTitle" />
-                <ScalarProperty Name="WeekDay" ColumnName="WeekDay" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -1415,7 +1223,7 @@
                 <ScalarProperty Name="OrderIndex" ColumnName="OrderIndex" />
                 <ScalarProperty Name="Sets" ColumnName="Sets" />
                 <ScalarProperty Name="Reps" ColumnName="Reps" />
-                <ScalarProperty Name="WeightKg" ColumnName="WeightKg" />
+                <ScalarProperty Name="PersentOfOneRepMax" ColumnName="PersentOfOneRepMax" />
                 <ScalarProperty Name="RestSeconds" ColumnName="RestSeconds" />
                 <ScalarProperty Name="Notes" ColumnName="Notes" />
               </MappingFragment>
@@ -1442,7 +1250,6 @@
               <MappingFragment StoreEntitySet="Roles">
                 <ScalarProperty Name="RoleId" ColumnName="RoleId" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
-                <ScalarProperty Name="Description" ColumnName="Description" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -1465,6 +1272,17 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="KursModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="TrainingPrograms">
             <EntityTypeMapping TypeName="KursModel.TrainingPrograms">
               <MappingFragment StoreEntitySet="TrainingPrograms">
@@ -1473,11 +1291,9 @@
                 <ScalarProperty Name="GoalId" ColumnName="GoalId" />
                 <ScalarProperty Name="StartDate" ColumnName="StartDate" />
                 <ScalarProperty Name="EndDate" ColumnName="EndDate" />
-                <ScalarProperty Name="SessionsPerWeek" ColumnName="SessionsPerWeek" />
                 <ScalarProperty Name="Notes" ColumnName="Notes" />
                 <ScalarProperty Name="UpdatedAt" ColumnName="UpdatedAt" />
                 <ScalarProperty Name="ClientID" ColumnName="ClientID" />
-                <ScalarProperty Name="TrainerID" ColumnName="TrainerID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

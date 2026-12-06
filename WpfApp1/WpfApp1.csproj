@@ -74,40 +74,52 @@
       <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Compile Include="Activity.cs">
-      <DependentUpon>base.tt</DependentUpon>
+      <DependentUpon>bd.tt</DependentUpon>
     </Compile>
-    <Compile Include="base.Context.cs">
+    <Compile Include="bd.Context.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>base.Context.tt</DependentUpon>
+      <DependentUpon>bd.Context.tt</DependentUpon>
     </Compile>
-    <Compile Include="base.cs">
+    <Compile Include="bd.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>base.tt</DependentUpon>
+      <DependentUpon>bd.tt</DependentUpon>
     </Compile>
-    <Compile Include="base.Designer.cs">
+    <Compile Include="bd.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>base.edmx</DependentUpon>
-    </Compile>
-    <Compile Include="Equipment.cs">
-      <DependentUpon>base.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ExerciseCategories.cs">
-      <DependentUpon>base.tt</DependentUpon>
+      <DependentUpon>bd.edmx</DependentUpon>
     </Compile>
     <Compile Include="Exercises.cs">
-      <DependentUpon>base.tt</DependentUpon>
+      <DependentUpon>bd.tt</DependentUpon>
     </Compile>
     <Compile Include="FoodCategories.cs">
-      <DependentUpon>base.tt</DependentUpon>
+      <DependentUpon>bd.tt</DependentUpon>
     </Compile>
     <Compile Include="Foods.cs">
-      <DependentUpon>base.tt</DependentUpon>
+      <DependentUpon>bd.tt</DependentUpon>
     </Compile>
     <Compile Include="Functions\Core.cs" />
     <Compile Include="Functions\Function.cs" />
+    <Compile Include="Goals.cs">
+      <DependentUpon>bd.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Meal.cs">
+      <DependentUpon>bd.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Meal_Foods.cs">
+      <DependentUpon>bd.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MuscleGroups.cs">
+      <DependentUpon>bd.tt</DependentUpon>
+    </Compile>
+    <Compile Include="NutritionTargets.cs">
+      <DependentUpon>bd.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\NutritionPlanPage.xaml.cs">
+      <DependentUpon>NutritionPlanPage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Pages\ProgramDayEditPage.xaml.cs">
       <DependentUpon>ProgramDayEditPage.xaml</DependentUpon>
     </Compile>
@@ -117,23 +129,20 @@
     <Compile Include="Pages\TrainingProgramViewPage.xaml.cs">
       <DependentUpon>TrainingProgramViewPage.xaml</DependentUpon>
     </Compile>
+    <Compile Include="ProgramDays.cs">
+      <DependentUpon>bd.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ProgramExercises.cs">
+      <DependentUpon>bd.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ProgressMeasurements.cs">
+      <DependentUpon>bd.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Roles.cs">
+      <DependentUpon>bd.tt</DependentUpon>
+    </Compile>
     <Compile Include="Services\ITrackChanges.cs" />
     <Compile Include="Services\SettingsRepository.cs" />
-    <Compile Include="Goals.cs">
-      <DependentUpon>base.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Meal.cs">
-      <DependentUpon>base.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Meal_Foods.cs">
-      <DependentUpon>base.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MuscleGroups.cs">
-      <DependentUpon>base.tt</DependentUpon>
-    </Compile>
-    <Compile Include="NutritionTargets.cs">
-      <DependentUpon>base.tt</DependentUpon>
-    </Compile>
     <Compile Include="Pages\AdminListUser.xaml.cs">
       <DependentUpon>AdminListUser.xaml</DependentUpon>
     </Compile>
@@ -164,38 +173,32 @@
     <Compile Include="Pages\AuthPage.xaml.cs">
       <DependentUpon>AuthPage.xaml</DependentUpon>
     </Compile>
-    <Compile Include="ProgramDays.cs">
-      <DependentUpon>base.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ProgramExercises.cs">
-      <DependentUpon>base.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ProgressMeasurements.cs">
-      <DependentUpon>base.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Roles.cs">
-      <DependentUpon>base.tt</DependentUpon>
-    </Compile>
     <Compile Include="Services\MessedgeHelper.cs" />
     <Compile Include="Services\ThemeService.cs" />
+    <Compile Include="Functions\TrainingPrograms1.cs" />
     <Compile Include="SleepLogs.cs">
-      <DependentUpon>base.tt</DependentUpon>
+      <DependentUpon>bd.tt</DependentUpon>
     </Compile>
     <Compile Include="Styles.cs">
-      <DependentUpon>base.tt</DependentUpon>
+      <DependentUpon>bd.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sysdiagrams.cs">
+      <DependentUpon>bd.tt</DependentUpon>
     </Compile>
     <Compile Include="TrainingPrograms.cs">
-      <DependentUpon>base.tt</DependentUpon>
+      <DependentUpon>bd.tt</DependentUpon>
     </Compile>
-    <Compile Include="Functions\TrainingPrograms1.cs" />
     <Compile Include="UserProfiles.cs">
-      <DependentUpon>base.tt</DependentUpon>
+      <DependentUpon>bd.tt</DependentUpon>
     </Compile>
     <Compile Include="Users.cs">
-      <DependentUpon>base.tt</DependentUpon>
+      <DependentUpon>bd.tt</DependentUpon>
     </Compile>
     <Compile Include="UsersActivity.cs">
-      <DependentUpon>base.tt</DependentUpon>
+      <DependentUpon>bd.tt</DependentUpon>
+    </Compile>
+    <Compile Include="windows\ProgramEditWindow.xaml.cs">
+      <DependentUpon>ProgramEditWindow.xaml</DependentUpon>
     </Compile>
     <Page Include="Pages\AdminListUser.xaml">
       <SubType>Designer</SubType>
@@ -226,6 +229,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Pages\Measurement.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\NutritionPlanPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -269,6 +276,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="windows\ProgramEditWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs">
@@ -288,12 +299,12 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <EntityDeploy Include="base.edmx">
+    <EntityDeploy Include="bd.edmx">
       <Generator>EntityModelCodeGenerator</Generator>
-      <LastGenOutput>base.Designer.cs</LastGenOutput>
+      <LastGenOutput>bd.Designer.cs</LastGenOutput>
     </EntityDeploy>
-    <None Include="base.edmx.diagram">
-      <DependentUpon>base.edmx</DependentUpon>
+    <None Include="bd.edmx.diagram">
+      <DependentUpon>bd.edmx</DependentUpon>
     </None>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
@@ -356,15 +367,15 @@
     </COMReference>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="base.Context.tt">
+    <Content Include="bd.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>base.edmx</DependentUpon>
-      <LastGenOutput>base.Context.cs</LastGenOutput>
+      <DependentUpon>bd.edmx</DependentUpon>
+      <LastGenOutput>bd.Context.cs</LastGenOutput>
     </Content>
-    <Content Include="base.tt">
+    <Content Include="bd.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>base.edmx</DependentUpon>
-      <LastGenOutput>base.cs</LastGenOutput>
+      <DependentUpon>bd.edmx</DependentUpon>
+      <LastGenOutput>bd.cs</LastGenOutput>
     </Content>
     <Content Include="db\UP0101.sql" />
     <Resource Include="res\Icons\logout.ico" />

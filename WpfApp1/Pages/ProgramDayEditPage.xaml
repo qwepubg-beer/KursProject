@@ -31,14 +31,8 @@
                     <RowDefinition/>
                     <RowDefinition/>
                 </Grid.RowDefinitions>
-
                 <TextBlock Text="Номер дня:" VerticalAlignment="Center"/>
                 <TextBox x:Name="TxtDayNumber" Grid.Column="1" Margin="0,2"/>
-
-                <TextBlock Text="День недели:" Grid.Column="2" VerticalAlignment="Center"
-                           Margin="10,0,0,0"/>
-                <ComboBox x:Name="CmbWeekDay" Grid.Column="3" Margin="0,2"/>
-
                 <TextBlock Text="Название:" Grid.Row="1" VerticalAlignment="Center" Margin="0,4,0,0"/>
                 <TextBox x:Name="TxtDayTitle" Grid.Row="1" Grid.Column="1"
                          Grid.ColumnSpan="3" Margin="0,4,0,0"/>
@@ -46,8 +40,6 @@
         </StackPanel>
 
         <TextBlock Grid.Row="1" Text="Упражнения" FontWeight="Bold" Margin="0,8,0,4"/>
-
-        <!-- Сетка упражнений -->
         <DataGrid x:Name="DgExercises" Grid.Row="2"
                   AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False"
                   HeadersVisibility="Column" GridLinesVisibility="Horizontal"

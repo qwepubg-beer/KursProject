@@ -43,14 +43,44 @@ namespace WpfApp1
         /// <summary>"3 × 10" или "3 подходов".</summary>
         [NotMapped]
         public string SetsReps =>
-            Reps.HasValue ? $"{Sets} × {Reps}" : $"{Sets} подходов";
+           $"{Sets} × {Reps}";
 
         [NotMapped]
         public string WeightDisplay =>
-            WeightKg.HasValue ? WeightKg.Value.ToString("0.##") + " кг" : "—";
+            PersentOfOneRepMax.HasValue ? PersentOfOneRepMax.Value.ToString("0.##") + "%" : "—";
 
         [NotMapped]
         public string RestDisplay =>
             RestSeconds.HasValue ? RestSeconds.Value + " с" : "—";
     }
+    public partial class NutritionTargets
+    {
+        /// <summary>Действует ли цель сегодня. ValidTo == null — бессрочно.</summary>
+        [NotMapped]
+        public bool IsActive =>
+            ValidFrom.Date <= DateTime.Today &&
+            (!ValidTo.HasValue || DateTime.Today <= ValidTo.Value.Date);
+
+        [NotMapped]
+        public string PeriodDisplay =>
+            ValidFrom.ToString("dd.MM.yyyy") + " — " +
+            (ValidTo.HasValue ? ValidTo.Value.ToString("dd.MM.yyyy") : "бессрочно");
+
+        [NotMapped]
+        public string MacrosDisplay =>
+            $"Б {ProteinTargetG} / Ж {FatTargetG} / У {CarbsTargetG}";
+
+        /// <summary>Ккал, вычисленные из БЖУ (белок 4, жир 9, углеводы 4).</summary>
+        [NotMapped]
+        public int CalculatedCalories =>
+            ProteinTargetG * 4 + FatTargetG * 9 + CarbsTargetG * 4;
+
+        [NotMapped]
+        public string KcalDisplay => CalculatedCalories + " ккал";
+    }
+    public partial class Foods
+    {
+        public double Calories =>ProteinG * 4 + FatG * 9 + CarbsG * 4;
+    }
+
 }

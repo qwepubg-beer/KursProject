@@ -23,14 +23,9 @@ namespace WpfApp1
         public int ExerciseId { get; set; }
         public string Name { get; set; }
         public string Description { get; set; }
-        public int CategoryId { get; set; }
         public int MuscleGroupId { get; set; }
-        public int EquipmentId { get; set; }
-        public string VideoUrl { get; set; }
         public string ImagePath { get; set; }
     
-        public virtual Equipment Equipment { get; set; }
-        public virtual ExerciseCategories ExerciseCategories { get; set; }
         public virtual MuscleGroups MuscleGroups { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<ProgramExercises> ProgramExercises { get; set; }

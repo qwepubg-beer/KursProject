@@ -42,10 +42,7 @@ namespace WpfApp1.Pages
 
         private void LoadDay()
         {
-            _day = _ctx.ProgramDays
-                .Include(d => d.ProgramExercises)
-                .Include("ProgramExercises.Exercises")
-                .FirstOrDefault(d => d.ProgramDayId == _dayId);
+            _day = _ctx.ProgramDays.Include(d => d.ProgramExercises).Include("ProgramExercises.Exercises").FirstOrDefault(d => d.ProgramDayId == _dayId);
 
             if (_day == null)
             {
@@ -57,31 +54,11 @@ namespace WpfApp1.Pages
             TxtHeader.Text = $"Редактирование: день {_day.DayNumber}"
                               + (string.IsNullOrWhiteSpace(_day.DayTitle) ? "" : " — " + _day.DayTitle);
             TxtDayNumber.Text = _day.DayNumber.ToString();
-            TxtDayTitle.Text = _day.DayTitle;
-
-            InitWeekDayCombo(_day.WeekDay);
-
+            TxtDayTitle.Text = _day.DayTitle; 
             _rows = new ObservableCollection<ProgramExercises>(
                 _day.ProgramExercises.OrderBy(e => e.OrderIndex));
             DgExercises.ItemsSource = _rows;
         }
-
-        private void InitWeekDayCombo(byte? value)
-        {
-            CmbWeekDay.Items.Clear();
-            CmbWeekDay.Items.Add("—");
-            CmbWeekDay.Items.Add("Пн");
-            CmbWeekDay.Items.Add("Вт");
-            CmbWeekDay.Items.Add("Ср");
-            CmbWeekDay.Items.Add("Чт");
-            CmbWeekDay.Items.Add("Пт");
-            CmbWeekDay.Items.Add("Сб");
-            CmbWeekDay.Items.Add("Вс");
-            CmbWeekDay.SelectedIndex = value.HasValue && value.Value >= 1 && value.Value <= 7
-                ? value.Value
-                : 0;
-        }
-
         private void AddExercise_Click(object sender, RoutedEventArgs e)
         {
             var ex = new ProgramExercises
@@ -93,10 +70,9 @@ namespace WpfApp1.Pages
             };
 
             _rows.Add(ex);
-            _day.ProgramExercises.Add(ex); // EF6 сам пометит как Added (day уже в контексте)
+            _day.ProgramExercises.Add(ex);
             DgExercises.ScrollIntoView(ex);
         }
-
         private void DeleteExercise_Click(object sender, RoutedEventArgs e)
         {
             if (!(sender is Button btn) || !(btn.Tag is ProgramExercises ex)) return;
@@ -126,9 +102,6 @@ namespace WpfApp1.Pages
             {
                 _day.DayNumber = dayNumber;
                 _day.DayTitle = TxtDayTitle.Text;
-                _day.WeekDay = CmbWeekDay.SelectedIndex > 0
-                    ? (byte?)CmbWeekDay.SelectedIndex
-                    : null;
                 short i = 1;
                 foreach (var ex in _rows.OrderBy(r => r.OrderIndex).ToList())
                     ex.OrderIndex = i++;

@@ -26,8 +26,6 @@ namespace WpfApp1
         }
     
         public virtual DbSet<Activity> Activity { get; set; }
-        public virtual DbSet<Equipment> Equipment { get; set; }
-        public virtual DbSet<ExerciseCategories> ExerciseCategories { get; set; }
         public virtual DbSet<Exercises> Exercises { get; set; }
         public virtual DbSet<FoodCategories> FoodCategories { get; set; }
         public virtual DbSet<Foods> Foods { get; set; }
@@ -42,6 +40,7 @@ namespace WpfApp1
         public virtual DbSet<Roles> Roles { get; set; }
         public virtual DbSet<SleepLogs> SleepLogs { get; set; }
         public virtual DbSet<Styles> Styles { get; set; }
+        public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
         public virtual DbSet<TrainingPrograms> TrainingPrograms { get; set; }
         public virtual DbSet<UserProfiles> UserProfiles { get; set; }
         public virtual DbSet<Users> Users { get; set; }
