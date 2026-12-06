@@ -157,6 +157,9 @@
     <Compile Include="Pages\AuthPage.xaml.cs">
       <DependentUpon>AuthPage.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Pages\TraningProgramPage.xaml.cs">
+      <DependentUpon>TraningProgramPage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="ProgramDays.cs">
       <DependentUpon>base.tt</DependentUpon>
     </Compile>
@@ -245,6 +248,10 @@
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Page Include="Pages\TraningProgramPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="res\Themes\Dark.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
