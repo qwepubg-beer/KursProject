@@ -94,7 +94,13 @@ namespace WpfApp1
             }
             return 0;
         }
-
+        public static double ActivityCalories(int userId, System.DateTime date)
+        {
+            // Пример, если появится модель ActivityLog с полем Calories и UserID/Date:
+            var dayStart = date.Date;
+            var dayEnd   = dayStart.AddDays(1);
+            return Core.kursEntities.UsersActivity.Where(a => a.UserID == userId && a.Date >= dayStart && a.Date < dayEnd).Sum(a => (double?)a.Calories) ?? 0.0;
+        }
     }
 }
 

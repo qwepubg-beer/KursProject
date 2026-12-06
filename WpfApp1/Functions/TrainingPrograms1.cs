@@ -80,7 +80,16 @@ namespace WpfApp1
     }
     public partial class Foods
     {
+        [NotMapped]
         public double Calories =>ProteinG * 4 + FatG * 9 + CarbsG * 4;
+    }
+    public partial class Meal_Foods
+    {
+        [NotMapped]
+        public string FoodName => Foods.Name;
+
+        [NotMapped]
+        public double CaloriesDisplay => ((WeightInG ?? 0) / 100.0) * (Foods?.Calories ?? 0);
     }
 
 }
