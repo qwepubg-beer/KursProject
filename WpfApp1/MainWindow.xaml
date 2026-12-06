@@ -31,7 +31,6 @@
                     <Border.Effect>
                         <DropShadowEffect BlurRadius="8" ShadowDepth="2" Opacity="0.25"/>
                     </Border.Effect>
-
                     <StackPanel Width="200"
                     MouseEnter="PopupContent_MouseEnter"
                     MouseLeave="PopupContent_MouseLeave">
@@ -43,11 +42,13 @@
                     Margin="4" Padding="8,4" Click="Meas_Click"/>
                         <Button Name="DiagrButton" Content="Отчёты"
                     Margin="4" Padding="8,4" Click="Diagr_Click"/>
-                        <Button Name="SleepButton" Content="Отчёты"
+                        <Button Name="SleepButton" Content="Сон"
                     Margin="4" Padding="8,4" Click="SleepButton_Click"/>
+                        <Button Name="Plan" Content="ПланПитания"
+                    Margin="4" Padding="8,4" Click="Plan_Click"/>
                     </StackPanel>
                 </Border>
-            </Popup>
+            </Popup>    
             <Grid Name="User_menu" Grid.Row="1" Grid.RowSpan="4" Visibility="Collapsed" Background="Transparent">
                 <Grid.RowDefinitions>
                     <RowDefinition/>
@@ -55,6 +56,9 @@
                     <RowDefinition/>
                     <RowDefinition/>
                 </Grid.RowDefinitions>
+                <Button Name="MainPage" Click="MainPage_Click" Grid.Row="3" Margin="2">
+                    <Image Source="pack://application:,,,/res/Icons/acc.ico"/>
+                </Button>
                 <Button Name="Account" Click="Account_Click" Grid.Row="0" Margin="2">
                     <Image Source="pack://application:,,,/res/Icons/acc.ico"/>
                 </Button>

@@ -109,7 +109,6 @@ namespace WpfApp1
                         ws.Cell(row, 1).Value = mf.FoodName;
                         ws.Cell(row, 2).Value = (double)(mf.WeightInG ?? 0);
                         ws.Cell(row, 3).Value = Math.Round(mf.CaloriesDisplay, 1);
-                        ws.Cell(row, 4).Value = mf.Meal?.MealType ?? ""; // если есть поле — иначе оставьте пустым
                         row++;
                     }
                 }

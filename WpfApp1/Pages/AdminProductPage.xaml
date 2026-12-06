@@ -40,13 +40,6 @@
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
-                    <GridViewColumn Header="Калории" Width="90">
-                        <GridViewColumn.CellTemplate>
-                            <DataTemplate>
-                                <TextBox Text="{Binding Calories, UpdateSourceTrigger=PropertyChanged}" Width="70"/>
-                            </DataTemplate>
-                        </GridViewColumn.CellTemplate>
-                    </GridViewColumn>
                     <GridViewColumn Header="Белки" Width="80">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>

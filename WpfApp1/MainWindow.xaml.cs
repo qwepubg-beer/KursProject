@@ -214,5 +214,15 @@ namespace WpfApp1
         {
             MainFrame.NavigationService.Navigate(new TrainingProgramViewPage());
         }
+
+        private void MainPage_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.NavigationService.Navigate(new MainPage());
+        }
+
+        private void Plan_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.NavigationService.Navigate(new NutritionPlanPage());
+        }
     }
 }

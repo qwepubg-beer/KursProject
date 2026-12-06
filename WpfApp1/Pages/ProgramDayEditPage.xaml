@@ -83,7 +83,6 @@
                     Click="AddExercise_Click"/>
             <Button Content="Сохранить" Padding="14,4" Margin="0,0,10,0"
                     Click="Save_Click"/>
-            <Button Content="Отмена" Padding="14,4" Click="Cancel_Click"/>
         </StackPanel>
     </Grid>
 </Page>

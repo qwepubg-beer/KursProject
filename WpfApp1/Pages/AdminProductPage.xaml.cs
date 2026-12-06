@@ -95,7 +95,6 @@ namespace WpfApp1.Pages
                             var newFood = new Foods
                             {
                                 Name = food.Name,
-                                Calories = food.Calories,
                                 ProteinG = food.ProteinG,
                                 FatG = food.FatG,
                                 CarbsG = food.CarbsG,
@@ -111,7 +110,6 @@ namespace WpfApp1.Pages
                             if (existingFood != null)
                             {
                                 existingFood.Name = food.Name;
-                                existingFood.Calories = food.Calories;
                                 existingFood.ProteinG = food.ProteinG;
                                 existingFood.FatG = food.FatG;
                                 existingFood.CarbsG = food.CarbsG;
@@ -136,7 +134,6 @@ namespace WpfApp1.Pages
             var newFood = new Foods
             {
                 Name = "Новый продукт",
-                Calories = 0,
                 ProteinG = 0,
                 FatG = 0,
                 CarbsG = 0,

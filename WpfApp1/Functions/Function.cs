@@ -51,13 +51,11 @@ namespace WpfApp1
             DateTime todayStart = DateTime.Today;
             DateTime tomorrowStart = todayStart.AddDays(1);
 
-            var totalCalories = Core.kursEntities.Meal
-                .Where(m => m.ClientID == Userid && m.Date >= todayStart && m.Date < tomorrowStart)
-                .SelectMany(m => m.Meal_Foods)
-                .Sum(mf =>
-                    (mf.WeightInG / 100.0) *(mf.Foods != null ? mf.Foods.Calories : 0)
-                );
-            return totalCalories ?? 0.0;
+            var total = Core.kursEntities.Meal.Where(m => m.ClientID == Userid && m.Date >= todayStart && m.Date < tomorrowStart).SelectMany(m => m.Meal_Foods).ToList();
+            var Calories = 0.0;
+            foreach (var a in total)
+                Calories = a.Foods.Calories * a.WeightInG??0;
+            return Calories;
         }
 
         public static double CalorIcintake(int userId, DateTime date)
@@ -99,7 +97,7 @@ namespace WpfApp1
             // Пример, если появится модель ActivityLog с полем Calories и UserID/Date:
             var dayStart = date.Date;
             var dayEnd   = dayStart.AddDays(1);
-            return Core.kursEntities.UsersActivity.Where(a => a.UserID == userId && a.Date >= dayStart && a.Date < dayEnd).Sum(a => (double?)a.Calories) ?? 0.0;
+            return Core.kursEntities.UsersActivity.Where(a => a.UserID == userId && a.Date >= dayStart && a.Date < dayEnd).Sum(a => (double?)a.Activity.MET*a.TimeMin) ?? 0.0;
         }
     }
 }
