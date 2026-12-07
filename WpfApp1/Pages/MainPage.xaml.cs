@@ -13,7 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using WpfApp1.res;
-
+using static WpfApp1.Function;
 namespace WpfApp1.Pages
 {
     /// <summary>
@@ -56,35 +56,10 @@ namespace WpfApp1.Pages
         // ================== 2. Тренировка ==================
         private void LoadWorkout()
         {
-            var program = Core.kursEntities.TrainingPrograms
-                .Where(p => p.ClientID == Core.user.UserId)
-                .OrderByDescending(p => p.StartDate)
-                .FirstOrDefault();
+            // Используем метод из класса Function
+            var todayDay = Function.GetWorkoutOnDate(Core.user.UserId, DateTime.Today);
 
-            if (program == null || program.StartDate.Date > DateTime.Today)
-            {
-                ShowNoWorkout();
-                return;
-            }
-
-            var days = Core.kursEntities.ProgramDays
-                .Include("ProgramExercises.Exercises")
-                .Where(d => d.ProgramId == program.ProgramId)
-                .OrderBy(d => d.DayNumber)
-                .ToList();
-
-            if (days.Count == 0)
-            {
-                ShowNoWorkout();
-                return;
-            }
-
-            // Цикл: День 1 → День 2 → … → День N → День 1 → …
-            int offset = (DateTime.Today - program.StartDate.Date).Days;
-            int index = offset % days.Count;
-            var todayDay = days[index];
-
-            if (todayDay.ProgramExercises == null || todayDay.ProgramExercises.Count == 0)
+            if (todayDay == null)
             {
                 ShowNoWorkout();
                 return;

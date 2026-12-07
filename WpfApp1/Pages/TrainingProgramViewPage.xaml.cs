@@ -14,7 +14,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using WpfApp1.res;
 using WpfApp1.windows;
-
+using static WpfApp1.Services.MessedgeHelper;
 namespace WpfApp1.Pages
 {
     /// <summary>
@@ -126,14 +126,15 @@ namespace WpfApp1.Pages
         private void EditDay_Click(object sender, RoutedEventArgs e)
         {
             if (!(sender is Button btn) || !(btn.Tag is int dayId)) return;
-            NavigationService?.Navigate(new ProgramDayEditPage(dayId,_program.ProgramId));
+            NavigationService?.Navigate(new ProgramDayEditPage(dayId, _program.ProgramId));
         }
 
         private void AddDay_Click(object sender, RoutedEventArgs e)
         {
             if (_program == null) return;
             NavigationService?.Navigate(new ProgramDayEditPage(0, _program.ProgramId));
-        
+
+        }
     }
 }
 

@@ -5,7 +5,7 @@ using System.Windows.Controls;
 using System.Windows.Navigation;
 using WpfApp1.Functions;
 using WpfApp1.res;
-
+using static WpfApp1.Services.MessedgeHelper;
 namespace WpfApp1.Pages
 {
     public partial class SleepLogPage : Page, ITrackChanges
@@ -116,7 +116,7 @@ namespace WpfApp1.Pages
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Ошибка сохранения: " + ex.Message);
+                ShowError("Ошибка сохранения: " + ex.Message);
             }
         }
 
@@ -124,7 +124,7 @@ namespace WpfApp1.Pages
         {
             if (_currentLog == null || _currentLog.SleepLogId == 0)
             {
-                MessageBox.Show("Запись ещё не сохранена.");
+                ShowWarning("Запись ещё не сохранена.");
                 return;
             }
 
@@ -146,7 +146,7 @@ namespace WpfApp1.Pages
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Ошибка удаления: " + ex.Message);
+                ShowError("Ошибка удаления: " + ex.Message);
             }
         }
 

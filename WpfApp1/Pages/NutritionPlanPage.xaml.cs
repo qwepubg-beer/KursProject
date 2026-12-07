@@ -6,7 +6,7 @@ using System.Windows.Input;
 using System.Windows.Navigation;
 using WpfApp1.Functions;
 using WpfApp1.res;
-
+using static WpfApp1.Services.MessedgeHelper;
 namespace WpfApp1.Pages
 {
     public partial class NutritionPlanPage : Page, ITrackChanges
@@ -24,7 +24,7 @@ namespace WpfApp1.Pages
         {
             if (Core.user == null)
             {
-                MessageBox.Show("Пользователь не выбран.");
+                ShowWarning("Пользователь не выбран.");
                 NavigationService?.GoBack();
                 return;
             }
@@ -159,7 +159,7 @@ namespace WpfApp1.Pages
         {
             if (!DpFrom.SelectedDate.HasValue)
             {
-                MessageBox.Show("Укажите дату начала действия.");
+                ShowWarning("Укажите дату начала действия.");
                 return;
             }
 
@@ -168,7 +168,7 @@ namespace WpfApp1.Pages
 
             if (to.HasValue && to.Value < from)
             {
-                MessageBox.Show("Дата окончания не может быть раньше даты начала.");
+                ShowError("Дата окончания не может быть раньше даты начала.");
                 return;
             }
 
@@ -178,7 +178,7 @@ namespace WpfApp1.Pages
 
             if (prot <= 0 || fat <= 0 || carbs <= 0)
             {
-                MessageBox.Show("Все поля БЖУ должны быть положительными числами.");
+                ShowError("Все поля БЖУ должны быть положительными числами.");
                 return;
             }
 
@@ -221,7 +221,7 @@ namespace WpfApp1.Pages
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Ошибка сохранения: " + ex.Message);
+                ShowError("Ошибка сохранения: " + ex.Message);
             }
         }
 
@@ -229,7 +229,7 @@ namespace WpfApp1.Pages
         {
             if (_currentTarget == null || _currentTarget.TargetId == 0)
             {
-                MessageBox.Show("Цель не сохранена.");
+                ShowWarning("Цель не сохранена.");
                 return;
             }
 
@@ -254,16 +254,9 @@ namespace WpfApp1.Pages
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Ошибка удаления: " + ex.Message);
+                ShowError("Ошибка удаления: " + ex.Message);
             }
         }
-
-        private void Back_Click(object sender, RoutedEventArgs e)
-        {
-            NavigationService?.GoBack();
-        }
-
-        // ================= ITrackChanges =================
         public bool HasUnsavedChanges()
         {
             if (!DpFrom.SelectedDate.HasValue) return false;
@@ -276,11 +269,8 @@ namespace WpfApp1.Pages
 
             if (_currentTarget == null || _currentTarget.TargetId == 0)
             {
-                // Сравниваем с дефолтными значениями
                 return p != 100 || f != 70 || c != 250 || from != DateTime.Today || to != null;
             }
-
-            // Сравниваем с текущей сущностью
             return _currentTarget.ValidFrom.Date != from ||
                    _currentTarget.ValidTo?.Date != to?.Date ||
                    _currentTarget.ProteinTargetG != p ||
