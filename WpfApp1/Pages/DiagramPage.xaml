@@ -9,16 +9,40 @@
       Title="DiagramPage">
     <Grid>
         <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <!-- Label -->
+            <ColumnDefinition Width="Auto"/>
+            <!-- Combo -->
+            <ColumnDefinition Width="Auto"/>
+            <!-- DatePickers -->
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="*"/>
+            <!-- Пустое место -->
+            <ColumnDefinition Width="Auto"/>
+            <!-- Excel Button -->
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="7*"/>
         </Grid.RowDefinitions>
-        <WindowsFormsHost Grid.Row="1" Grid.ColumnSpan="4">
+
+        <Label Content="Тип диаграммы: " HorizontalAlignment="Right" VerticalAlignment="Center"/>
+
+        <ComboBox Name="TypeDiagram" Margin="5" Grid.Column="1" SelectedIndex="0" VerticalAlignment="Center">
+            <ComboBoxItem Content="Приход / расход калорий"/>
+        </ComboBox>
+
+        <!-- Блок выбора дат -->
+        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0">
+            <TextBlock Text="С:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+            <DatePicker x:Name="DpStart" Width="120" Margin="0,0,10,0"/>
+            <TextBlock Text="По:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+            <DatePicker x:Name="DpEnd" Width="120" Margin="0,0,10,0"/>
+            <Button Content="Обновить" Click="BtnUpdate_Click" Padding="10,2"/>
+        </StackPanel>
+
+        <Button Name="excelButton" Content="Выгрузить в Excel" Grid.Column="4" Margin="5" Click="excelButton_Click" Padding="10,2"/>
+
+        <WindowsFormsHost Grid.Row="1" Grid.ColumnSpan="5" Margin="0,10,0,0">
             <charts:Chart x:Name="ChartEnergyBalance">
                 <charts:Chart.Legends>
                     <charts:Legend Name="MainLegend" Docking="Top" Alignment="Center">
@@ -26,11 +50,5 @@
                 </charts:Chart.Legends>
             </charts:Chart>
         </WindowsFormsHost>
-        <Label Content="Тип диаграммы: " HorizontalAlignment="Right" VerticalAlignment="Center"></Label>
-        <ComboBox Name="TypeDiagram" Margin="10" Grid.Column="1" SelectedIndex="0">
-            <ComboBoxItem Content="Приход / расход калорий"/>
-        </ComboBox>
-        <Button Name="wordButton" Content="Word" Grid.Column="3" Margin="10" Click="wordButton_Click"></Button>
-        <Button Name="excelButton" Content="Excel" Grid.Column="2" Margin="10" Click="excelButton_Click"></Button>
     </Grid>
 </Page>

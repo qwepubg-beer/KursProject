@@ -129,6 +129,11 @@ namespace WpfApp1.Pages
             NavigationService?.Navigate(new ProgramDayEditPage(dayId,_program.ProgramId));
         }
 
+        private void AddDay_Click(object sender, RoutedEventArgs e)
+        {
+            if (_program == null) return;
+            NavigationService?.Navigate(new ProgramDayEditPage(0, _program.ProgramId));
+        
     }
 }
 

@@ -95,7 +95,7 @@
 
                 <!-- Статус -->
                 <TextBlock Grid.Row="3" Grid.ColumnSpan="6" x:Name="TxtStatus"
-                           Margin="0,10,0,0" Foreground="DimGray"
+                           Margin="0,10,0,0"
                            FontStyle="Italic" TextWrapping="Wrap"/>
             </Grid>
         </Border>

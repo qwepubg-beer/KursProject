@@ -5,11 +5,13 @@ using System.Data.Entity;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Navigation;
+using WpfApp1.Functions;
 using WpfApp1.res;
 
 namespace WpfApp1.Pages
 {
-    public partial class ProgramDayEditPage : Page
+    public partial class ProgramDayEditPage : Page, ITrackChanges
     {
         private readonly int _dayId;
         private readonly int _programmId;
@@ -38,7 +40,6 @@ namespace WpfApp1.Pages
             }
         }
 
-        // ===== Инициализация нового дня =====
         private void SetupNewDay()
         {
             _day = new ProgramDays
@@ -48,7 +49,6 @@ namespace WpfApp1.Pages
                 DayTitle = ""
             };
 
-            // Добавляем день в контекст, чтобы EF знал, куда сохранять упражнения
             Core.kursEntities.ProgramDays.Add(_day);
 
             TxtHeader.Text = "Создание нового дня";
@@ -59,7 +59,6 @@ namespace WpfApp1.Pages
             DgExercises.ItemsSource = _rows;
         }
 
-        // ===== Загрузка существующего дня =====
         private void LoadDay()
         {
             _day = Core.kursEntities.ProgramDays
@@ -74,22 +73,19 @@ namespace WpfApp1.Pages
                 return;
             }
 
-            TxtHeader.Text = $"Редактирование: день {_day.DayNumber}"
-                              + (string.IsNullOrWhiteSpace(_day.DayTitle) ? "" : " — " + _day.DayTitle);
+            TxtHeader.Text = $"Редактирование: день {_day.DayNumber}" + (string.IsNullOrWhiteSpace(_day.DayTitle) ? "" : " — " + _day.DayTitle);
             TxtDayNumber.Text = _day.DayNumber.ToString();
             TxtDayTitle.Text = _day.DayTitle;
 
-            _rows = new ObservableCollection<ProgramExercises>(
-                _day.ProgramExercises.OrderBy(e => e.OrderIndex));
+            _rows = new ObservableCollection<ProgramExercises>(_day.ProgramExercises.OrderBy(e => e.OrderIndex));
             DgExercises.ItemsSource = _rows;
         }
 
-        // ===== Добавление упражнения =====
         private void AddExercise_Click(object sender, RoutedEventArgs e)
         {
             var ex = new ProgramExercises
             {
-                ProgramDayId = _day.ProgramDayId, // 0 для нового дня, EF подставит сам
+                ProgramDayId = _day.ProgramDayId,
                 OrderIndex = (short)(_rows.Count + 1),
                 Sets = 3,
                 Reps = 10
@@ -100,7 +96,6 @@ namespace WpfApp1.Pages
             DgExercises.ScrollIntoView(ex);
         }
 
-        // ===== Удаление упражнения =====
         private void DeleteExercise_Click(object sender, RoutedEventArgs e)
         {
             if (!(sender is Button btn) || !(btn.Tag is ProgramExercises ex)) return;
@@ -118,7 +113,6 @@ namespace WpfApp1.Pages
             }
         }
 
-        // ===== Сохранение =====
         private void Save_Click(object sender, RoutedEventArgs e)
         {
             if (!byte.TryParse(TxtDayNumber.Text, out var dayNumber))
@@ -132,7 +126,6 @@ namespace WpfApp1.Pages
                 _day.DayNumber = dayNumber;
                 _day.DayTitle = TxtDayTitle.Text;
 
-                // Перенумерация упражнений 1..N
                 short i = 1;
                 foreach (var ex in _rows.OrderBy(r => r.OrderIndex).ToList())
                     ex.OrderIndex = i++;
@@ -145,6 +138,31 @@ namespace WpfApp1.Pages
             {
                 MessageBox.Show("Ошибка сохранения: " + ex.Message);
             }
+        }
+
+        // ================= ITrackChanges =================
+        public bool HasUnsavedChanges()
+        {
+            // Если это новый день и в нем ничего не заполнено, не считаем это изменением
+            if (_isNew && _rows.Count == 0 && string.IsNullOrWhiteSpace(TxtDayTitle.Text) && TxtDayNumber.Text == "1")
+                return false;
+
+            if (TxtDayNumber.Text != _day.DayNumber.ToString()) return true;
+            if ((TxtDayTitle.Text ?? "") != (_day.DayTitle ?? "")) return true;
+
+            // Проверяем, есть ли добавленные или измененные упражнения
+            foreach (var ex in _rows)
+            {
+                var state = Core.kursEntities.Entry(ex).State;
+                if (state == EntityState.Added || state == EntityState.Modified) return true;
+            }
+
+            // Проверяем, были ли удалены упражнения (они удалены из коллекции, но висят в ChangeTracker как Deleted)
+            var hasDeleted = Core.kursEntities.ChangeTracker.Entries<ProgramExercises>()
+                .Any(e => e.State == EntityState.Deleted && e.Entity.ProgramDayId == _day.ProgramDayId);
+            if (hasDeleted) return true;
+
+            return false;
         }
     }
 }
