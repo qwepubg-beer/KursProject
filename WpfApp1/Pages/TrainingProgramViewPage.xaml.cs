@@ -76,12 +76,15 @@ namespace WpfApp1.Pages
             TxtProgramTitle.Text = "Программа не задана";
             TxtProgramInfo.Text = "Нажмите «Создать программу», чтобы задать название, цель и даты.";
             BtnEditProgram.Content = "Создать программу";
+            BtnAddDay.Visibility = Visibility.Collapsed;
             IcDays.ItemsSource = null;
         }
 
         // ===== Состояние «программа есть» =====
         private void ShowProgram()
         {
+            BtnEditProgram.Content = "Редактировать программу";
+            BtnAddDay.Visibility = Visibility.Visible;
             TxtProgramTitle.Text = string.IsNullOrWhiteSpace(_program.Title)
                 ? "Тренировочная программа"
                 : _program.Title;
@@ -123,8 +126,9 @@ namespace WpfApp1.Pages
         private void EditDay_Click(object sender, RoutedEventArgs e)
         {
             if (!(sender is Button btn) || !(btn.Tag is int dayId)) return;
-            NavigationService?.Navigate(new ProgramDayEditPage(dayId));
+            NavigationService?.Navigate(new ProgramDayEditPage(dayId,_program.ProgramId));
         }
+
     }
 }
 

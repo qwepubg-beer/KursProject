@@ -16,7 +16,7 @@
 
         <!-- ===== Шапка программы ===== -->
         <Border Grid.Row="0" BorderBrush="#FFCCCCCC" BorderThickness="1"
-                CornerRadius="6" Padding="10" Margin="0,0,0,10">
+        CornerRadius="6" Padding="10" Margin="0,0,0,10">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
@@ -25,17 +25,24 @@
 
                 <StackPanel>
                     <TextBlock x:Name="TxtProgramTitle" FontSize="16" FontWeight="Bold"
-                               Text="Загрузка..."/>
+                       Text="Загрузка..."/>
                     <TextBlock x:Name="TxtProgramInfo" Foreground="Gray"
-                               Margin="0,4,0,0" TextWrapping="Wrap"/>
+                       Margin="0,4,0,0" TextWrapping="Wrap"/>
                 </StackPanel>
 
-                <Button x:Name="BtnEditProgram"
-                        Grid.Column="1"
-                        Content="Редактировать программу"
-                        Padding="10,3"
-                        VerticalAlignment="Top"
-                        Click="EditProgram_Click"/>
+                <!-- Панель кнопок справа -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                    <!-- НОВАЯ КНОПКА: Добавить день -->
+                    <Button x:Name="BtnAddDay"
+                    Content="+ Добавить день"
+                    Padding="10,3" Margin="0,0,8,0"
+                    Click="AddDay_Click"/>
+
+                    <Button x:Name="BtnEditProgram"
+                    Content="Редактировать программу"
+                    Padding="10,3"
+                    Click="EditProgram_Click"/>
+                </StackPanel>
             </Grid>
         </Border>
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">

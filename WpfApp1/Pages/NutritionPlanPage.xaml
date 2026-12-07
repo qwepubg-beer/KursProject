@@ -7,7 +7,6 @@
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
       Title="NutritionPlanPage">
-
     <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -49,8 +48,6 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-
-                <!-- Период -->
                 <TextBlock Text="Действует с:" VerticalAlignment="Center"/>
                 <DatePicker x:Name="DpFrom" Grid.Column="1"
                             Margin="0,2" Width="130"

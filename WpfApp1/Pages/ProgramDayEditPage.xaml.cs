@@ -3,46 +3,69 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Data.Entity;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using WpfApp1.res;
 
 namespace WpfApp1.Pages
 {
-    /// <summary>
-    /// Логика взаимодействия для ProgramDayEditPage.xaml
-    /// </summary>
     public partial class ProgramDayEditPage : Page
     {
         private readonly int _dayId;
-        private readonly KursEntities _ctx = new KursEntities();
+        private readonly int _programmId;
         private ProgramDays _day;
         private ObservableCollection<ProgramExercises> _rows;
+        private bool _isNew;
 
-        /// <summary>Список всех упражнений для ComboBox. Биндится в XAML.</summary>
         public List<Exercises> ExerciseList { get; private set; }
 
-        public ProgramDayEditPage(int dayId)
+        public ProgramDayEditPage(int dayId, int programmId)
         {
             InitializeComponent();
             _dayId = dayId;
+            _programmId = programmId;
+            _isNew = (dayId == 0);
+
             ExerciseList = Core.kursEntities.Exercises.OrderBy(x => x.Name).ToList();
 
-            LoadDay();
+            if (_isNew)
+            {
+                SetupNewDay();
+            }
+            else
+            {
+                LoadDay();
+            }
         }
 
+        // ===== Инициализация нового дня =====
+        private void SetupNewDay()
+        {
+            _day = new ProgramDays
+            {
+                ProgramId = _programmId,
+                DayNumber = 1,
+                DayTitle = ""
+            };
+
+            // Добавляем день в контекст, чтобы EF знал, куда сохранять упражнения
+            Core.kursEntities.ProgramDays.Add(_day);
+
+            TxtHeader.Text = "Создание нового дня";
+            TxtDayNumber.Text = _day.DayNumber.ToString();
+            TxtDayTitle.Text = _day.DayTitle;
+
+            _rows = new ObservableCollection<ProgramExercises>();
+            DgExercises.ItemsSource = _rows;
+        }
+
+        // ===== Загрузка существующего дня =====
         private void LoadDay()
         {
-            _day = _ctx.ProgramDays.Include(d => d.ProgramExercises).Include("ProgramExercises.Exercises").FirstOrDefault(d => d.ProgramDayId == _dayId);
+            _day = Core.kursEntities.ProgramDays
+                .Include(d => d.ProgramExercises)
+                .Include("ProgramExercises.Exercises")
+                .FirstOrDefault(d => d.ProgramDayId == _dayId);
 
             if (_day == null)
             {
@@ -54,16 +77,19 @@ namespace WpfApp1.Pages
             TxtHeader.Text = $"Редактирование: день {_day.DayNumber}"
                               + (string.IsNullOrWhiteSpace(_day.DayTitle) ? "" : " — " + _day.DayTitle);
             TxtDayNumber.Text = _day.DayNumber.ToString();
-            TxtDayTitle.Text = _day.DayTitle; 
+            TxtDayTitle.Text = _day.DayTitle;
+
             _rows = new ObservableCollection<ProgramExercises>(
                 _day.ProgramExercises.OrderBy(e => e.OrderIndex));
             DgExercises.ItemsSource = _rows;
         }
+
+        // ===== Добавление упражнения =====
         private void AddExercise_Click(object sender, RoutedEventArgs e)
         {
             var ex = new ProgramExercises
             {
-                ProgramDayId = _day.ProgramDayId,
+                ProgramDayId = _day.ProgramDayId, // 0 для нового дня, EF подставит сам
                 OrderIndex = (short)(_rows.Count + 1),
                 Sets = 3,
                 Reps = 10
@@ -73,6 +99,8 @@ namespace WpfApp1.Pages
             _day.ProgramExercises.Add(ex);
             DgExercises.ScrollIntoView(ex);
         }
+
+        // ===== Удаление упражнения =====
         private void DeleteExercise_Click(object sender, RoutedEventArgs e)
         {
             if (!(sender is Button btn) || !(btn.Tag is ProgramExercises ex)) return;
@@ -82,19 +110,20 @@ namespace WpfApp1.Pages
 
             if (ex.ProgramExerciseId > 0)
             {
-                _ctx.ProgramExercises.Remove(ex);
+                Core.kursEntities.ProgramExercises.Remove(ex);
             }
-            else if (_ctx.Entry(ex).State == EntityState.Added)
+            else if (Core.kursEntities.Entry(ex).State == EntityState.Added)
             {
-                _ctx.Entry(ex).State = EntityState.Detached;
+                Core.kursEntities.Entry(ex).State = EntityState.Detached;
             }
         }
 
+        // ===== Сохранение =====
         private void Save_Click(object sender, RoutedEventArgs e)
         {
             if (!byte.TryParse(TxtDayNumber.Text, out var dayNumber))
             {
-                MessageBox.Show("Номер дня должен быть целым числом 0..255.");
+                MessageBox.Show("Номер дня должен быть целым числом от 0 до 255.");
                 return;
             }
 
@@ -102,10 +131,13 @@ namespace WpfApp1.Pages
             {
                 _day.DayNumber = dayNumber;
                 _day.DayTitle = TxtDayTitle.Text;
+
+                // Перенумерация упражнений 1..N
                 short i = 1;
                 foreach (var ex in _rows.OrderBy(r => r.OrderIndex).ToList())
                     ex.OrderIndex = i++;
-                _ctx.SaveChanges();
+
+                Core.kursEntities.SaveChanges();
                 MessageBox.Show("Изменения сохранены.");
                 NavigationService?.GoBack();
             }
