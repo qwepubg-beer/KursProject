@@ -426,6 +426,9 @@
       <LastGenOutput>bd.cs</LastGenOutput>
     </Content>
     <Content Include="db\Kurs.sql" />
+    <Resource Include="res\Icons\password.ico" />
+    <Resource Include="res\Icons\home.ico" />
+    <Resource Include="res\Icons\traning.ico" />
     <Resource Include="res\Icons\logout.ico" />
     <Resource Include="res\Icons\back.ico" />
     <Resource Include="res\Icons\acc.ico" />

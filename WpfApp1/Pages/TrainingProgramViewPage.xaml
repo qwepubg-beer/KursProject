@@ -72,20 +72,18 @@
                                             <Grid Margin="0,2">
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="40"/>
-                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="auto"/>
                                                     <ColumnDefinition Width="90"/>
                                                     <ColumnDefinition Width="90"/>
                                                     <ColumnDefinition Width="90"/>
                                                     <ColumnDefinition Width="2*"/>
                                                 </Grid.ColumnDefinitions>
-                                                <TextBlock Grid.Column="0" Text="{Binding OrderIndex}"
-                                                           Foreground="Gray"/>
-                                                <TextBlock Grid.Column="1" Text="{Binding ExerciseName}"/>
+                                                <TextBlock Grid.Column="0" Text="{Binding OrderIndex}"/>
+                                                <TextBlock Grid.Column="1" Text="{Binding ExerciseName}" TextWrapping="Wrap"/>
                                                 <TextBlock Grid.Column="2" Text="{Binding SetsReps}"/>
                                                 <TextBlock Grid.Column="3" Text="{Binding WeightDisplay}"/>
                                                 <TextBlock Grid.Column="4" Text="{Binding RestDisplay}"/>
-                                                <TextBlock Grid.Column="5" Text="{Binding Notes}"
-                                                           />
+                                                <TextBlock Grid.Column="5" Text="{Binding Notes}"/>   
                                             </Grid>
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>

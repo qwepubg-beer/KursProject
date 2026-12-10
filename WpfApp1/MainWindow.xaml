@@ -57,7 +57,7 @@
                     <RowDefinition/>
                 </Grid.RowDefinitions>
                 <Button Name="MainPage" Click="MainPage_Click" Grid.Row="3" Margin="2">
-                    <Image Source="pack://application:,,,/res/Icons/acc.ico"/>
+                    <Image Source="/res/Icons/home.ico"/>
                 </Button>
                 <Button Name="Account" Click="Account_Click" Grid.Row="0" Margin="2">
                     <Image Source="pack://application:,,,/res/Icons/acc.ico"/>
@@ -66,7 +66,7 @@
                     <Image Source="pack://application:,,,/res/Icons/record.ico"/>
                 </Button>
                 <Button Name="Traning" Grid.Row="2" Margin="2" Click="Traning_Click">
-                    <Image Source="pack://application:,,,/res/Icons/record.ico"/>
+                    <Image Source="/res/Icons/traning.ico"/>
                 </Button>
             </Grid>
             <Grid Name="Admin_menu" Grid.Row="1" Grid.RowSpan="3" Visibility="Collapsed" Background="Transparent">
@@ -82,9 +82,11 @@
                     <Image Source="pack://application:,,,/res/Icons/Ausers.ico"/>
                 </Button>
                 <Button Name="Exercizes" Click="Exercizes_Click" Grid.Row="2" Margin="2">
-                    <Image Source="pack://application:,,,/res/Icons/Ausers.ico"/>
+                    <Image Source="/res/Icons/traning.ico"/>
                 </Button>
-                <Button Name="ChangePas" Click="ChangePas_Click" Grid.Row="3" Margin="2"/>
+                <Button Name="ChangePas" Click="ChangePas_Click" Grid.Row="3" Margin="2" >
+                    <Image Source="/res/Icons/password.ico"/>
+                </Button>
             </Grid>
             <Button Name="Logout" Grid.Row="6" Click="Logout_Click" Margin="2">
                 <Image Source="pack://application:,,,/res/Icons/logout.ico"/>

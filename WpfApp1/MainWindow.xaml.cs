@@ -69,7 +69,7 @@ namespace WpfApp1
                 switch (Core.user.RoleId)
                 { 
                     case 1: User_menu.Visibility = Visibility.Visible;
-                        MainFrame.NavigationService.Navigate(new LogMealPage());
+                        MainFrame.NavigationService.Navigate(new MainPage());
                         break;
                     case 2: 
                         break;

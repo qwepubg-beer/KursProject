@@ -61,6 +61,7 @@ namespace WpfApp1.Pages
             Core.kursEntities.Meal.Add(meal);
             Core.kursEntities.SaveChanges();
             newMeal=Core.kursEntities.Meal.First(a=> a.ClientID == meal.ClientID);
+            ShowInfo("Данные сохранены!");
         }
         void CreateMealFood()
         {
@@ -74,7 +75,7 @@ namespace WpfApp1.Pages
                 };
                 Core.kursEntities.Meal_Foods.Add(mealfood);
                 Core.kursEntities.SaveChanges();
-                ShowInfo("Продукт пищи");
+                ShowInfo("Данные сохранены!");
             }
             else
             {
@@ -87,13 +88,11 @@ namespace WpfApp1.Pages
             {
                 CreateMeal();
                 CreateMealFood();
-                ShowInfo("Данные сохранены!");
                 ClearFood();
             }
             else
             {
                 CreateMealFood();
-                ShowInfo("Данные сохранены!");
                 ClearFood();
             }
 

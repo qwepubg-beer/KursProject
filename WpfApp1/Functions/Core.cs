@@ -23,18 +23,6 @@ namespace WpfApp1.res
             user = null;
             profile = null;
         }
-        public static bool IsFirstMeasurement()
-        {
-            var m = kursEntities.ProgressMeasurements.FirstOrDefault(a=>a.UserID==user.UserId);
-            if(m!=null)
-            {
-                return false;
-            }
-            else
-            {
-                return true;
-            }
-        }
         public static void editProfile()
         {
             var prof = kursEntities.UserProfiles.First(a => a.UserID == user.UserId);

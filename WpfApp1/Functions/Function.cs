@@ -67,7 +67,6 @@ namespace WpfApp1
                 .Where(m => m.ClientID == userId && m.Date >= dayStart && m.Date < dayEnd)
                 .SelectMany(m => m.Meal_Foods)
                 .Where(mf => mf.Foods != null)
-                // Добавляем (double?) перед всем выражением и ?? 0.0 в конце
                 .Sum(mf => (double?)(
                     (((double?)mf.WeightInG ?? 0.0) / 100.0) *
                     (mf.Foods.ProteinG * 4 + mf.Foods.FatG * 9 + mf.Foods.CarbsG * 4)
@@ -117,27 +116,19 @@ namespace WpfApp1
                 .Where(p => p.ClientID == userId)
                 .OrderByDescending(p => p.StartDate)
                 .FirstOrDefault();
-
             if (program == null || program.StartDate.Date > date.Date)
                 return null;
-
             var days = Core.kursEntities.ProgramDays
                 .Include("ProgramExercises.Exercises")
                 .Where(d => d.ProgramId == program.ProgramId)
                 .OrderBy(d => d.DayNumber)
                 .ToList();
-
             if (days.Count == 0) return null;
-
-            // Цикл: День 1 → День 2 → … → День N → День 1 → …
             int offset = (date.Date - program.StartDate.Date).Days;
             int index = offset % days.Count;
             var workoutDay = days[index];
-
-            // Если в дне нет упражнений — считаем, что тренировки нет
             if (workoutDay.ProgramExercises == null || workoutDay.ProgramExercises.Count == 0)
                 return null;
-
             return workoutDay;
         }
         public static bool HasWorkoutOnDate(int userId, DateTime date)

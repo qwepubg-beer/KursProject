@@ -80,6 +80,7 @@ namespace WpfApp1.Pages
         private void ClearActivity()
         {
             ChoosingActivty.Text = "Выбрано: ";
+            Quantity.Clear();
             ActivityListBox.SelectedItem = null;
         }
         private void SortComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)

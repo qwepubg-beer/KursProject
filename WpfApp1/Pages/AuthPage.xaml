@@ -32,7 +32,7 @@ VerticalAlignment="Top">
             <Border BorderBrush="#FFCCCCCC" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,10" Grid.Column="1" Grid.Row="2" Grid.RowSpan="5">
              <StackPanel>
             <Label Content="Логин" HorizontalAlignment="Center"></Label>
-                <TextBox x:Name="TextBoxLogin" Background="Transparent"  TextWrapping="Wrap" ToolTip="Введите логин или почту"  Margin="5" MinHeight="30"/>
+                <TextBox x:Name="TextBoxLogin" Background="Transparent"  TextWrapping="Wrap" ToolTip="Введите почту"  Margin="5" MinHeight="30"/>
             <Label Content="Пароль" HorizontalAlignment="Center" ></Label>
                 <PasswordBox x:Name="PasswordBox" Background="Transparent" ToolTip="Введите пароль"  Margin="5" MinHeight="30"/>
                 <Button x:Name="ButtonEnter" Content="Вход" ToolTip="Кнопка входа" Margin="5" Click="ButtonEnter_Click" MinHeight="30"/>
