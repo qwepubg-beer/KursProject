@@ -224,5 +224,10 @@ namespace WpfApp1
         {
             MainFrame.NavigationService.Navigate(new NutritionPlanPage());
         }
+
+        private void Exercizes_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.NavigationService.Navigate(new AdminExercisesPage());
+        }
     }
 }

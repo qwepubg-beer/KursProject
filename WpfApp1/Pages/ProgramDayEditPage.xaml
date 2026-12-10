@@ -63,7 +63,7 @@
                 <DataGridTextColumn Header="№"         Binding="{Binding OrderIndex}"   Width="50"/>
                 <DataGridTextColumn Header="Подходы"   Binding="{Binding Sets}"         Width="80"/>
                 <DataGridTextColumn Header="Повторы"   Binding="{Binding Reps}"         Width="80"/>
-                <DataGridTextColumn Header="Вес, кг"   Binding="{Binding WeightKg}"     Width="80"/>
+                <DataGridTextColumn Header="% 1ПМ"   Binding="{Binding PersentOfOneRepMax}"     Width="80"/>
                 <DataGridTextColumn Header="Отдых, с"  Binding="{Binding RestSeconds}"  Width="80"/>
                 <DataGridTextColumn Header="Примечание" Binding="{Binding Notes}"       Width="2*"/>
 

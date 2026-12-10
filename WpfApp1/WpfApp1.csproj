@@ -150,6 +150,9 @@
     <Compile Include="NutritionTargets.cs">
       <DependentUpon>bd.tt</DependentUpon>
     </Compile>
+    <Compile Include="Pages\AdminExercisesPage.xaml.cs">
+      <DependentUpon>AdminExercisesPage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Pages\MainPage.xaml.cs">
       <DependentUpon>MainPage.xaml</DependentUpon>
     </Compile>
@@ -237,6 +240,10 @@
     <Compile Include="windows\ProgramEditWindow.xaml.cs">
       <DependentUpon>ProgramEditWindow.xaml</DependentUpon>
     </Compile>
+    <Page Include="Pages\AdminExercisesPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Pages\AdminListUser.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>

@@ -13,11 +13,10 @@ Width="800"
 Height="450"
 VerticalAlignment="Top">
         <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="3*" />
             <ColumnDefinition Width="2*" />
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="2*" />
+            <ColumnDefinition Width="3*" />
         </Grid.ColumnDefinitions>
-    
         <Grid x:Name="MainFiels" Grid.Column="1">
             <Grid.RowDefinitions>
                 <RowDefinition/>
@@ -30,12 +29,16 @@ VerticalAlignment="Top">
                 <RowDefinition/>
                 <RowDefinition/>
             </Grid.RowDefinitions>
-            <Label Content="Логин" HorizontalAlignment="Center" VerticalAlignment="Bottom" Grid.Row="2"></Label>
-            <TextBox x:Name="TextBoxLogin" Background="Transparent"  TextWrapping="Wrap" ToolTip="Введите логин или почту" Grid.Row="3" Margin="5"/>
-            <Label Content="Пароль" HorizontalAlignment="Center" Grid.Row="4" VerticalAlignment="Bottom"></Label>
-            <PasswordBox x:Name="PasswordBox" Background="Transparent" ToolTip="Введите пароль" Grid.Row="5" Margin="5"/>
-            <Button x:Name="ButtonEnter" Content="Вход" ToolTip="Кнопка входа" Grid.Row="6" Margin="5" Click="ButtonEnter_Click"/>
-            <Button x:Name="ButtonReg"   Content="Регистрация" ToolTip="Кнопка регистрации" Grid.Row="7"  Margin="5" Click="ButtonReg_Click"/>
+            <Border BorderBrush="#FFCCCCCC" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,10" Grid.Column="1" Grid.Row="2" Grid.RowSpan="5">
+             <StackPanel>
+            <Label Content="Логин" HorizontalAlignment="Center"></Label>
+                <TextBox x:Name="TextBoxLogin" Background="Transparent"  TextWrapping="Wrap" ToolTip="Введите логин или почту"  Margin="5" MinHeight="30"/>
+            <Label Content="Пароль" HorizontalAlignment="Center" ></Label>
+                <PasswordBox x:Name="PasswordBox" Background="Transparent" ToolTip="Введите пароль"  Margin="5" MinHeight="30"/>
+                <Button x:Name="ButtonEnter" Content="Вход" ToolTip="Кнопка входа" Margin="5" Click="ButtonEnter_Click" MinHeight="30"/>
+            <Button x:Name="ButtonReg"   Content="Регистрация" ToolTip="Кнопка регистрации"  Margin="5" Click="ButtonReg_Click" MinHeight="30"/>
+            </StackPanel>
+            </Border>
         </Grid>
         <Grid x:Name="CapchaPanel" Grid.Column="1" Visibility="Collapsed">
             <Grid.RowDefinitions>

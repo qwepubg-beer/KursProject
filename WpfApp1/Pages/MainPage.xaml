@@ -47,7 +47,7 @@
                                             DisplayMemberBinding="{Binding ExerciseName}"/>
                             <GridViewColumn Header="Подходы" Width="80"
                                             DisplayMemberBinding="{Binding SetsReps}"/>
-                            <GridViewColumn Header="%" Width="60"
+                            <GridViewColumn Header="1ПМ %" Width="60"
                                             DisplayMemberBinding="{Binding WeightDisplay}"/>
                             <GridViewColumn Header="Отдых" Width="80"
                                             DisplayMemberBinding="{Binding RestDisplay}"/>

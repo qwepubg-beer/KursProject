@@ -25,10 +25,14 @@
             <RowDefinition Height="*"/>
             <RowDefinition Height="3*"/>
         </Grid.RowDefinitions>
-        <TextBlock Name="ChoosingActivty" Grid.Row="2"/>
-        <Label Content="Введите количество минут:" Grid.Row="3"/>
-        <TextBox Name="Quantity" Grid.Row="4" Margin="5"/>
-        <Button Name="RecordBtn" Content="Записать" Grid.Row="5" Margin="5" Click="RecordBtn_Click"></Button>
+        <Border BorderBrush="#FFCCCCCC" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,2,0"  Grid.Row="2" Grid.RowSpan="4">
+         <StackPanel>
+                <TextBlock Name="ChoosingActivty" Grid.Row="2" MinHeight="50" TextWrapping="Wrap"/>
+                <Label Content="Введите количество минут:" Grid.Row="3" MinHeight="30"/>
+                <TextBox Name="Quantity" Grid.Row="4" Margin="5" MinHeight="30"/>
+                <Button Name="RecordBtn" Content="Записать" Grid.Row="5" Margin="5" Click="RecordBtn_Click" MinHeight="30"></Button>
+         </StackPanel>
+        </Border>
         <ListBox x:Name="ActivityListBox"  ScrollViewer.HorizontalScrollBarVisibility="Disabled" d:ItemsSource="{d:SampleData ItemCount=5}" Grid.ColumnSpan="4" Grid.Row="1" Grid.Column="1" Grid.RowSpan="6">
             <ListBox.ItemTemplate>
                 <DataTemplate>

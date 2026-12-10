@@ -66,9 +66,12 @@ namespace WpfApp1
             var totalCalories = Core.kursEntities.Meal
                 .Where(m => m.ClientID == userId && m.Date >= dayStart && m.Date < dayEnd)
                 .SelectMany(m => m.Meal_Foods)
-                .Sum(mf => (double?)((((double?)mf.WeightInG ?? 0.0) / 100.0) *
-                                     (mf.Foods != null ? (mf.Foods.Calories) : 0.0)))
-                ?? 0.0;
+                .Where(mf => mf.Foods != null)
+                // Добавляем (double?) перед всем выражением и ?? 0.0 в конце
+                .Sum(mf => (double?)(
+                    (((double?)mf.WeightInG ?? 0.0) / 100.0) *
+                    (mf.Foods.ProteinG * 4 + mf.Foods.FatG * 9 + mf.Foods.CarbsG * 4)
+                )) ?? 0.0;
 
             return totalCalories;
         }

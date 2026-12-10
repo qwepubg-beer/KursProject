@@ -81,7 +81,10 @@
                 <Button Name="Users" Click="Users_Click" Grid.Row="1" Margin="2">
                     <Image Source="pack://application:,,,/res/Icons/Ausers.ico"/>
                 </Button>
-                <Button Name="ChangePas" Click="ChangePas_Click" Grid.Row="2" Margin="2"/>
+                <Button Name="Exercizes" Click="Exercizes_Click" Grid.Row="2" Margin="2">
+                    <Image Source="pack://application:,,,/res/Icons/Ausers.ico"/>
+                </Button>
+                <Button Name="ChangePas" Click="ChangePas_Click" Grid.Row="3" Margin="2"/>
             </Grid>
             <Button Name="Logout" Grid.Row="6" Click="Logout_Click" Margin="2">
                 <Image Source="pack://application:,,,/res/Icons/logout.ico"/>

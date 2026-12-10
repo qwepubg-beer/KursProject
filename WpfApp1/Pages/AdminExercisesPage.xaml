@@ -1,0 +1,75 @@
+﻿<Page x:Class="WpfApp1.Pages.AdminExercisesPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:System="clr-namespace:System;assembly=mscorlib" 
+      xmlns:local="clr-namespace:WpfApp1.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="AdminExercisesPage">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Панель управления -->
+        <Grid Grid.Row="0" Margin="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Справочник упражнений" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"/>
+            <Button Name="Save" Content="Сохранить" Click="Save_Click" Grid.Column="1" Margin="5,0" Padding="15,5"/>
+            <Button Name="Add" Content="Добавить" Click="Add_Click" Grid.Column="2" Margin="5,0" Padding="15,5"/>
+        </Grid>
+
+        <!-- Список упражнений -->
+        <ListView x:Name="ExercisesListView" Grid.Row="1" Margin="10" HorizontalContentAlignment="Stretch">
+            <ListView.View>
+                <GridView>
+                    <!-- Название -->
+                    <GridViewColumn Header="Название" Width="200">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Margin="2"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+
+                    <!-- Описание / Техника выполнения -->
+                    <GridViewColumn Header="Описание" Width="300">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBox Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}" Margin="2"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+
+                    <!-- Группа мышц (Привязка к реальной БД) -->
+                    <GridViewColumn Header="Группа мышц" Width="180">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <ComboBox 
+                                    ItemsSource="{Binding DataContext.MuscleGroups, RelativeSource={RelativeSource AncestorType=Page}}"
+                                    DisplayMemberPath="Name"
+                                    SelectedValuePath="MuscleGroupId"
+                                    SelectedValue="{Binding MuscleGroupId, UpdateSourceTrigger=PropertyChanged}"
+                                    Width="160" Margin="2"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="Путь к изображению" Width="300">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBox Text="{Binding ImagePath, UpdateSourceTrigger=PropertyChanged}" Margin="2"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                </GridView>
+            </ListView.View>
+        </ListView>
+    </Grid>
+</Page>
