@@ -55,7 +55,6 @@ namespace WpfApp1
     }
     public partial class NutritionTargets
     {
-        /// <summary>Действует ли цель сегодня. ValidTo == null — бессрочно.</summary>
         [NotMapped]
         public bool IsActive =>
             ValidFrom.Date <= DateTime.Today &&
@@ -69,8 +68,6 @@ namespace WpfApp1
         [NotMapped]
         public string MacrosDisplay =>
             $"Б {ProteinTargetG} / Ж {FatTargetG} / У {CarbsTargetG}";
-
-        /// <summary>Ккал, вычисленные из БЖУ (белок 4, жир 9, углеводы 4).</summary>
         [NotMapped]
         public int CalculatedCalories =>
             ProteinTargetG * 4 + FatTargetG * 9 + CarbsTargetG * 4;

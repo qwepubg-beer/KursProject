@@ -36,8 +36,6 @@ namespace WpfApp1.Pages
             LoadNutrition();
             LoadDayInfo();
         }
-
-        // ================== 1. Продукты ==================
         private void LoadMeals()
         {
             var todayStart = DateTime.Today;
@@ -52,19 +50,15 @@ namespace WpfApp1.Pages
 
             ProductMeal.ItemsSource = items;
         }
-
-        // ================== 2. Тренировка ==================
         private void LoadWorkout()
         {
             // Используем метод из класса Function
-            var todayDay = Function.GetWorkoutOnDate(Core.user.UserId, DateTime.Today);
-
+            var todayDay = GetWorkoutOnDate(Core.user.UserId, DateTime.Today);
             if (todayDay == null)
             {
                 ShowNoWorkout();
                 return;
             }
-
             WorkoutGroup.Header = "Тренировка сегодня — " + todayDay.DisplayTitle;
             Exercises.ItemsSource = todayDay.SortedExercises;
             Exercises.Visibility = Visibility.Visible;
@@ -78,8 +72,6 @@ namespace WpfApp1.Pages
             Exercises.Visibility = Visibility.Collapsed;
             WorkoutEmpty.Visibility = Visibility.Visible;
         }
-
-        // ================== 3. БЖУ ==================
         private void LoadNutrition()
         {
             var target = Core.kursEntities.NutritionTargets
@@ -135,8 +127,6 @@ namespace WpfApp1.Pages
             if (target <= 0) return Brushes.LightGray;
             return consumed >= target ? Brushes.SeaGreen : Brushes.IndianRed;
         }
-
-        // ================== 4. Данные дня ==================
         private void LoadDayInfo()
         {
             var todayStart = DateTime.Today;
@@ -152,20 +142,18 @@ namespace WpfApp1.Pages
                 : "нет записи";
 
             // Получено ккал
-            double intake = Function.CalorIcintake(Core.user.UserId);
+            double intake = CalorIcintake(Core.user.UserId);
             RunIntake.Text = intake.ToString("0") + " ккал";
 
             // Потрачено
             if (Core.profile == null) Core.SelectProfile();
-            double bmr = Function.BMR(Core.profile);
-            double activity = Function.ActivityCalories(Core.user.UserId, DateTime.Today);
+            double bmr = BMR(Core.profile);
+            double activity = ActivityCalories(Core.user.UserId, DateTime.Today);
             double burned = bmr + activity;
 
             RunBurned.Text = burned.ToString("0") + " ккал";
             RunActivity.Text = $"Из активности: {activity:0} ккал  ·  BMR: {bmr:0} ккал";
         }
-
-        // ================== Отчёт ==================
         private void Report_Click(object sender, RoutedEventArgs e)
         {
             if (Core.user == null) return;
