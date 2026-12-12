@@ -69,8 +69,9 @@
                     <Image Source="/res/Icons/traning.ico"/>
                 </Button>
             </Grid>
-            <Grid Name="Admin_menu" Grid.Row="1" Grid.RowSpan="3" Visibility="Collapsed" Background="Transparent">
+            <Grid Name="Admin_menu" Grid.Row="1" Grid.RowSpan="4" Visibility="Collapsed" Background="Transparent">
                 <Grid.RowDefinitions>
+                    <RowDefinition/>
                     <RowDefinition/>
                     <RowDefinition/>
                     <RowDefinition/>

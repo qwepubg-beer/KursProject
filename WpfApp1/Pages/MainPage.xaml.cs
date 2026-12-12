@@ -138,7 +138,7 @@ namespace WpfApp1.Pages
                          && s.SleepDate >= todayStart && s.SleepDate < tomorrowStart)
                 .FirstOrDefault();
             RunSleep.Text = sleep != null
-                ? $"{sleep.QualityScore} / 10"
+                ? $"{sleep.QualityScore}ч"
                 : "нет записи";
 
             // Получено ккал

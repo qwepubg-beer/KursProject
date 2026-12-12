@@ -83,32 +83,13 @@ namespace WpfApp1.Pages
             {
                 try
                 {
-                    foreach (var exe in ExerciseList)
+                    var newExercises = ExerciseList.Where(ex => ex.ExerciseId == 0).ToList();
+                    foreach (var newExe in newExercises)
                     {
-                        if (exe.ExerciseId == 0) // Новое упражнение
-                        {
-                            var newExe = new Exercises
-                            {
-                                Name = exe.Name,
-                                Description = exe.Description,
-                                MuscleGroupId = exe.MuscleGroupId,
-                                ImagePath = exe.ImagePath,
-                            };
-                            Core.kursEntities.Exercises.Add(newExe);
-                        }
-                        else // Существующее упражнение
-                        {
-                            var existingExe = Core.kursEntities.Exercises.Find(exe.ExerciseId);
-                            if (existingExe != null)
-                            {
-                                existingExe.Name = exe.Name;
-                                existingExe.Description = exe.Description;
-                                existingExe.MuscleGroupId = exe.MuscleGroupId;
-                                existingExe.ImagePath = exe.ImagePath;
-                            }
-                        }
+                        Core.kursEntities.Exercises.Add(newExe);
                     }
                     Core.kursEntities.SaveChanges();
+
                     LoadData();
                     MessageBox.Show("Сохранено успешно!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
                 }

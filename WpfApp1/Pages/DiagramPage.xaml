@@ -27,8 +27,10 @@
 
         <Label Content="Тип диаграммы: " HorizontalAlignment="Right" VerticalAlignment="Center"/>
 
-        <ComboBox Name="TypeDiagram" Margin="5" Grid.Column="1" SelectedIndex="0" VerticalAlignment="Center">
+        <ComboBox Name="TypeDiagram" Margin="10" Grid.Column="1" SelectedIndex="0">
             <ComboBoxItem Content="Приход / расход калорий"/>
+            <ComboBoxItem Content="Динамика веса"/>
+            <ComboBoxItem Content="Качество сна"/>
         </ComboBox>
 
         <!-- Блок выбора дат -->

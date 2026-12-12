@@ -12,7 +12,6 @@
         <x:Array x:Key="RolesArray" Type="System:String">
             <System:String>Администратор</System:String>
             <System:String>Пользователь</System:String>
-            <System:String>Тренер</System:String>
         </x:Array>
     </Page.Resources>
     <Grid>

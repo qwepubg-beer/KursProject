@@ -27,14 +27,14 @@
         </Grid>
 
         <!-- Список упражнений -->
-        <ListView x:Name="ExercisesListView" Grid.Row="1" Margin="10" HorizontalContentAlignment="Stretch">
+        <ListView x:Name="ExercisesListView" Grid.Row="1" Margin="10" HorizontalContentAlignment="Stretch" ItemsSource="{Binding ExerciseList}">
             <ListView.View>
                 <GridView>
                     <!-- Название -->
                     <GridViewColumn Header="Название" Width="200">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Margin="2"/>
+                                <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Margin="2" MinWidth="70"/>
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
@@ -43,7 +43,7 @@
                     <GridViewColumn Header="Описание" Width="300">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBox Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}" Margin="2"/>
+                                <TextBox Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}" Margin="2" MinWidth="70"/>
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
@@ -64,7 +64,7 @@
                     <GridViewColumn Header="Путь к изображению" Width="300">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBox Text="{Binding ImagePath, UpdateSourceTrigger=PropertyChanged}" Margin="2"/>
+                                <TextBox Text="{Binding ImagePath, UpdateSourceTrigger=PropertyChanged}" Margin="2" MinWidth="150"/>
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
