@@ -70,7 +70,7 @@ namespace WpfApp1.Pages
                             var newMeasurement = new ProgressMeasurements
                             {
                                 UserID = Core.user.UserId,
-                                MeasuredAt = Measurement.   ,
+                                MeasuredAt = Measurement.MeasuredAt,
                                 WeightKg = Measurement.WeightKg,
                                 ChestCm = Measurement.ChestCm,
                                 WaistCm = Measurement.WaistCm,
