@@ -156,9 +156,9 @@ namespace WpfApp1.Pages
 
             var area = new ChartArea("SleepArea");
             area.AxisX.Title = "Дата";
-            area.AxisY.Title = "Качество (0-10)";
+            area.AxisY.Title = "Количество (ч)";
             area.AxisY.Minimum = 0;
-            area.AxisY.Maximum = 10;
+            area.AxisY.Maximum = 14;
             area.AxisX.MajorGrid.Enabled = false;
             area.AxisY.MajorGrid.LineColor = System.Drawing.Color.Gainsboro;
             ChartEnergyBalance.ChartAreas.Add(area);
@@ -431,7 +431,7 @@ namespace WpfApp1.Pages
                     var worksheet = workbook.Worksheets.Add("Качество сна");
 
                     worksheet.Cell(1, 1).Value = "Дата";
-                    worksheet.Cell(1, 2).Value = "Оценка сна (0-10)";
+                    worksheet.Cell(1, 2).Value = "Количество (ч)";
                     worksheet.Cell(1, 3).Value = "Примечание";
 
                     var headerRange = worksheet.Range("A1:C1");

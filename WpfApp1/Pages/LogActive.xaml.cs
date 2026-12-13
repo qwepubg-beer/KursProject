@@ -74,7 +74,7 @@ namespace WpfApp1.Pages
             }
             else
             {
-                ShowError("Неверный формат колличества минут!");
+                ShowError("Неверный формат количества минут!");
             }
         }
         private void ClearActivity()

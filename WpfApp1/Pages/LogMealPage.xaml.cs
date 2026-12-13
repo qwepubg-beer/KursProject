@@ -53,18 +53,24 @@ namespace WpfApp1.Pages
         }
         void CreateMeal()
         {
-            Meal meal = new Meal()
+            newMeal = new Meal()
             {
                 ClientID = Core.user.UserId,
-                Date =DateTime.Today
+                Date = DateTime.Now
             };
-            Core.kursEntities.Meal.Add(meal);
+
+            Core.kursEntities.Meal.Add(newMeal);
             Core.kursEntities.SaveChanges();
-            newMeal=Core.kursEntities.Meal.First(a=> a.ClientID == meal.ClientID);
         }
         void CreateMealFood()
         {
-            if (int.TryParse(Quantity.Text, out int Q))
+            if (food == null)
+            {
+                ShowError("Пожалуйста, выберите продукт перед добавлением!");
+                return;
+            }
+
+            if (int.TryParse(Quantity.Text, out int Q) && Q > 0)
             {
                 Meal_Foods mealfood = new Meal_Foods()
                 {
@@ -78,28 +84,24 @@ namespace WpfApp1.Pages
             }
             else
             {
-                ShowError("Неверный формат колличества грамм!");
+                ShowError("Неверный формат количества грамм! Введите целое число больше нуля.");
             }
         }
+
         private void RecordBtn_Click(object sender, RoutedEventArgs e)
         {
-            if(newMeal==null)
+            if (newMeal == null)
             {
                 CreateMeal();
-                CreateMealFood();
-                ClearFood();
             }
-            else
-            {
-                CreateMealFood();
-                ClearFood();
-            }
-
+            CreateMealFood();
+            ClearFood();
         }
         private void ClearFood()
         {
             ChoosingProduct.Text = "Выбрано: ";
             ProductList.SelectedItem = null;
+            Quantity.Clear();
         }
         private void TypeProductComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {

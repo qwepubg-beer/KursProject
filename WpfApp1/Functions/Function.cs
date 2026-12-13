@@ -46,18 +46,6 @@ namespace WpfApp1
             }
             return age;
         }
-        public static double CalorIcintake(int Userid)
-        {
-            DateTime todayStart = DateTime.Today;
-            DateTime tomorrowStart = todayStart.AddDays(1);
-
-            var total = Core.kursEntities.Meal.Where(m => m.ClientID == Userid && m.Date >= todayStart && m.Date < tomorrowStart).SelectMany(m => m.Meal_Foods).ToList();
-            var Calories = 0.0;
-            foreach (var a in total)
-                Calories = a.Foods.Calories * a.WeightInG??0;
-            return Calories;
-        }
-
         public static double CalorIcintake(int userId, DateTime date)
         {
             DateTime dayStart = date.Date;

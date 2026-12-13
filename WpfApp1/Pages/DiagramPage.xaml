@@ -10,30 +10,21 @@
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto"/>
-            <!-- Label -->
             <ColumnDefinition Width="Auto"/>
-            <!-- Combo -->
             <ColumnDefinition Width="Auto"/>
-            <!-- DatePickers -->
             <ColumnDefinition Width="*"/>
-            <!-- Пустое место -->
             <ColumnDefinition Width="Auto"/>
-            <!-- Excel Button -->
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-
         <Label Content="Тип диаграммы: " HorizontalAlignment="Right" VerticalAlignment="Center"/>
-
         <ComboBox Name="TypeDiagram" Margin="10" Grid.Column="1" SelectedIndex="0">
             <ComboBoxItem Content="Приход / расход калорий"/>
             <ComboBoxItem Content="Динамика веса"/>
             <ComboBoxItem Content="Качество сна"/>
         </ComboBox>
-
-        <!-- Блок выбора дат -->
         <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0">
             <TextBlock Text="С:" VerticalAlignment="Center" Margin="0,0,5,0"/>
             <DatePicker x:Name="DpStart" Width="120" Margin="0,0,10,0"/>
@@ -41,9 +32,7 @@
             <DatePicker x:Name="DpEnd" Width="120" Margin="0,0,10,0"/>
             <Button Content="Обновить" Click="BtnUpdate_Click" Padding="10,2"/>
         </StackPanel>
-
         <Button Name="excelButton" Content="Выгрузить в Excel" Grid.Column="4" Margin="5" Click="excelButton_Click" Padding="10,2"/>
-
         <WindowsFormsHost Grid.Row="1" Grid.ColumnSpan="5" Margin="0,10,0,0">
             <charts:Chart x:Name="ChartEnergyBalance">
                 <charts:Chart.Legends>

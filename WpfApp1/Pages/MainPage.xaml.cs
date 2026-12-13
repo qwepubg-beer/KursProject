@@ -21,6 +21,7 @@ namespace WpfApp1.Pages
     /// </summary>
     public partial class MainPage : Page
     {
+        private double calories = 0;
         public MainPage()
         {
             InitializeComponent();
@@ -52,7 +53,6 @@ namespace WpfApp1.Pages
         }
         private void LoadWorkout()
         {
-            // Используем метод из класса Function
             var todayDay = GetWorkoutOnDate(Core.user.UserId, DateTime.Today);
             if (todayDay == null)
             {
@@ -111,7 +111,7 @@ namespace WpfApp1.Pages
             RunFat.Text = $"{fat:0.#} / {tFat} г";
             RunCarbs.Text = $"{carbs:0.#} / {tCarbs} г";
             RunCalories.Text = $"{kcal:0} / {tKcal}";
-
+            calories = kcal;
             BorderProtein.BorderBrush = GetBrush(prot, tProt);
             BorderFat.BorderBrush = GetBrush(fat, tFat);
             BorderCarbs.BorderBrush = GetBrush(carbs, tCarbs);
@@ -140,12 +140,7 @@ namespace WpfApp1.Pages
             RunSleep.Text = sleep != null
                 ? $"{sleep.QualityScore}ч"
                 : "нет записи";
-
-            // Получено ккал
-            double intake = CalorIcintake(Core.user.UserId);
-            RunIntake.Text = intake.ToString("0") + " ккал";
-
-            // Потрачено
+            RunIntake.Text = calories.ToString("0") + " ккал";
             if (Core.profile == null) Core.SelectProfile();
             double bmr = BMR(Core.profile);
             double activity = ActivityCalories(Core.user.UserId, DateTime.Today);
