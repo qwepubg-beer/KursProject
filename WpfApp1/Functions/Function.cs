@@ -113,7 +113,7 @@ namespace WpfApp1
                 .ToList();
             if (days.Count == 0) return null;
             int offset = (date.Date - program.StartDate.Date).Days;
-            int index = offset % (days.Count+1);
+            int index = offset % days.Count;
             var workoutDay = days[index];
             if (workoutDay.ProgramExercises == null || workoutDay.ProgramExercises.Count == 0)
                 return null;

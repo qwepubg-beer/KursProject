@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="0255750dcaf648f78665542416c119b3" Name="Diagram1">
+      <Diagram DiagramId="3bb18200d8ac4e609eb9df2ad8aff306" Name="Diagram1">
         <EntityTypeShape EntityType="KursModel.Activity" Width="1.5" PointX="8" PointY="5.125" IsExpanded="true" />
         <EntityTypeShape EntityType="KursModel.Exercises" Width="1.5" PointX="10.5" PointY="21.75" IsExpanded="true" />
         <EntityTypeShape EntityType="KursModel.FoodCategories" Width="1.5" PointX="3" PointY="4.125" IsExpanded="true" />

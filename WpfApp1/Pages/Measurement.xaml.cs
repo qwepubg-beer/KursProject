@@ -58,8 +58,9 @@ namespace WpfApp1.Pages
         private void Save_Click(object sender, RoutedEventArgs e)
         {
             MeasurementDataGrid.CommitEdit();
-            var result = MessageBox.Show("Сохранить все изменения?", "Подтверждение",MessageBoxButton.YesNo, MessageBoxImage.Question);
-            if (result == MessageBoxResult.Yes && Measurements!=null)
+            var result = MessageBox.Show("Сохранить все изменения?", "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+            if (result == MessageBoxResult.Yes && Measurements != null)
             {
                 try
                 {
@@ -67,10 +68,15 @@ namespace WpfApp1.Pages
                     {
                         if (Measurement.MeasurementId == 0)
                         {
+                            DateTime actualDate = Measurement.MeasuredAt;
+                            if (actualDate == DateTime.MinValue || actualDate.Year <= 1)
+                            {
+                                actualDate = DateTime.Now;
+                            }
                             var newMeasurement = new ProgressMeasurements
                             {
                                 UserID = Core.user.UserId,
-                                MeasuredAt = Measurement.MeasuredAt,
+                                MeasuredAt = actualDate,
                                 WeightKg = Measurement.WeightKg,
                                 ChestCm = Measurement.ChestCm,
                                 WaistCm = Measurement.WaistCm,
@@ -91,7 +97,6 @@ namespace WpfApp1.Pages
                 {
                     ShowError($"Ошибка: {ex.Message}");
                 }
-
             }
         }
     }
